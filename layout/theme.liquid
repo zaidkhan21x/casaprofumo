@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_primary }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+  {%- endif -%}
+
+  <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+
+  {% render 'meta-tags' %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --c-primary: {{ settings.color_primary }};
+      --c-secondary: {{ settings.color_secondary }};
+      --c-cta: {{ settings.color_cta }};
+      --c-primary-rgb: {{ settings.color_primary.red }}, {{ settings.color_primary.green }}, {{ settings.color_primary.blue }};
+      --c-secondary-rgb: {{ settings.color_secondary.red }}, {{ settings.color_secondary.green }}, {{ settings.color_secondary.blue }};
+      --page-width: {{ settings.page_width }}px;
+    }
+  </style>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {%- if settings.seasonal_enabled -%}{{ 'seasonal.css' | asset_url | stylesheet_tag }}{%- endif -%}
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}{% if settings.seasonal_enabled %} is-seasonal{% endif %}">
+  <a class="skip-link" href="#main">{{ 'accessibility.skip' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% render 'cart-drawer' %}
+
+  <script>
+    window.CasaProfumo = {
+      routes: {
+        cartAdd: {{ routes.cart_add_url | append: '.js' | json }},
+        cart: {{ routes.cart_url | json }},
+        root: {{ routes.root_url | json }}
+      },
+      strings: {
+        added: {{ 'cart.added' | t | json }},
+        soldOut: {{ 'products.sold_out' | t | json }},
+        error: {{ 'cart.error' | t | json }}
+      }
+    };
+  </script>
+</body>
+</html>

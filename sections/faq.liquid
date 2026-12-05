@@ -1,0 +1,29 @@
+<section class="{% if section.settings.dark %}on-ink{% else %}on-paper{% endif %} section-pad">
+  <div class="page-width" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px">
+    <h2 class="display h-l">{{ section.settings.heading }}</h2>
+    <div class="faq">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}{% render 'icon', name: 'plus', size: 18 %}</summary>
+          <div class="rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Questions",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions" },
+    { "type": "checkbox", "id": "dark", "label": "Dark background", "default": false }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Are your perfumes genuine?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes. Every bottle is the original product from its fashion house, new and sealed in its retail box.</p>" }
+    ] }
+  ],
+  "presets": [{ "name": "Questions", "blocks": [{ "type": "question" }] }]
+}
+{% endschema %}

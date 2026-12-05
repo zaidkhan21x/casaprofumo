@@ -1,0 +1,9 @@
+{%- if settings.seasonal_enabled -%}
+  <svg class="seasonal-lights" viewBox="0 0 1440 22" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 2 Q60 18 120 2 T240 2 T360 2 T480 2 T600 2 T720 2 T840 2 T960 2 T1080 2 T1200 2 T1320 2 T1440 2" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+    {%- for i in (0..23) -%}
+      {%- assign x = i | times: 60 | plus: 30 -%}
+      <circle class="seasonal-bulb" cx="{{ x }}" cy="10" r="3"/>
+    {%- endfor -%}
+  </svg>
+{%- endif -%}

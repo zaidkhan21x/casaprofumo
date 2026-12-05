@@ -1,0 +1,54 @@
+{%- liquid
+  assign coll = section.settings.collection
+  if coll == blank
+    assign coll = collections.all
+  endif
+  assign fam_opts = section.settings.families | split: ','
+  assign when_opts = section.settings.whens | split: ','
+  assign any_word = 'any'
+-%}
+{%- capture fam_json -%}[{%- for o in fam_opts -%}{%- assign pair = o | split: '=' -%}["{{ pair[0] | strip | downcase }}", {{ pair[1] | default: pair[0] | strip | json }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+{%- capture when_json -%}[{%- for o in when_opts -%}{%- assign pair = o | split: '=' -%}["{{ pair[0] | strip | downcase }}", {{ pair[1] | default: pair[0] | strip | json }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+{%- assign first_fam = fam_opts.first | split: '=' -%}
+{%- assign first_when = when_opts.first | split: '=' -%}
+
+<section id="finder" class="on-paper section-pad" data-finder data-any-word="{{ any_word }}">
+  <div class="page-width">
+    <p class="finder__sentence">
+      {{ section.settings.prefix }}
+      <button type="button" class="token" data-token="family" data-index="0" data-label="{{ 'sections.finder.family' | t }}" data-options='{{ fam_json | strip_newlines | replace: "'", "&#39;" }}' aria-label="{{ 'sections.finder.family' | t }}: {{ first_fam[1] | default: first_fam[0] | strip }}"><span class="token__word">{{ first_fam[1] | default: first_fam[0] | strip }}</span></button>
+      {{ section.settings.middle }}
+      <button type="button" class="token" data-token="when" data-index="0" data-label="{{ 'sections.finder.when' | t }}" data-options='{{ when_json | strip_newlines | replace: "'", "&#39;" }}' aria-label="{{ 'sections.finder.when' | t }}: {{ first_when[1] | default: first_when[0] | strip }}"><span class="token__word">{{ first_when[1] | default: first_when[0] | strip }}</span></button>{{ section.settings.suffix }}
+    </p>
+    <p class="finder__count" data-finder-count aria-live="polite"
+      data-none="{{ 'sections.finder.none' | t }}"
+      data-one="{{ 'sections.finder.one' | t }}"
+      data-many="{{ 'sections.finder.many' | t }}">{{ 'sections.finder.hint' | t }}</p>
+    <div class="grid" style="--cols: {{ section.settings.columns }}">
+      {%- for product in coll.products limit: section.settings.limit -%}
+        {% render 'product-card', product: product, index: forloop.index, tone: 'dark' %}
+      {%- else -%}
+        {%- for i in (1..6) -%}
+          <article class="card"><span class="card__media">{% render 'bottle-placeholder', shape: i, tone: 'dark', label: 'Perfume' %}</span><span class="card__vendor">Brand</span><h3 class="card__title">Add products to see them here</h3></article>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Scent finder",
+  "settings": [
+    { "type": "paragraph", "content": "Tag products with family:fresh, family:woody, family:sweet (and so on) and when:day, when:night, when:any. Options are written key=word, separated by commas." },
+    { "type": "text", "id": "prefix", "label": "Sentence start", "default": "I want something" },
+    { "type": "text", "id": "families", "label": "Scent options", "default": "fresh=fresh, woody=woody, sweet=sweet and warm, floral=floral, any=anything" },
+    { "type": "text", "id": "middle", "label": "Sentence middle", "default": "to wear" },
+    { "type": "text", "id": "whens", "label": "Occasion options", "default": "day=during the day, night=at night, any=any time" },
+    { "type": "text", "id": "suffix", "label": "Sentence end", "default": "." },
+    { "type": "collection", "id": "collection", "label": "Products" },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 3, "max": 24, "step": 1, "default": 12 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 6, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Scent finder" }]
+}
+{% endschema %}

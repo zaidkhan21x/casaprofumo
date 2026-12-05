@@ -1,0 +1,75 @@
+<footer class="footer">
+  <div class="page-width footer__top">
+    <div>
+      {%- if settings.logo_mark != blank -%}
+        {{ settings.logo_mark | image_url: height: 220 | image_tag: class: 'footer__mark', alt: shop.name, loading: 'lazy' }}
+      {%- else -%}
+        <img class="footer__mark" src="{{ 'logo-mark.png' | asset_url }}" alt="{{ shop.name }}" width="193" height="281" loading="lazy">
+      {%- endif -%}
+      <address>
+        {{ settings.legal_name }}<br>
+        {{ settings.address | newline_to_br }}<br>
+        <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>
+        {%- if settings.support_phone != blank -%}<br><a href="tel:{{ settings.support_phone | remove: ' ' }}">{{ settings.support_phone }}</a>{%- endif -%}
+      </address>
+    </div>
+    <nav aria-label="{{ section.settings.menu_one.title | escape }}">
+      <p class="footer__head">{{ section.settings.menu_one.title }}</p>
+      <ul>{%- for link in section.settings.menu_one.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+    </nav>
+    <nav aria-label="{{ section.settings.menu_two.title | escape }}">
+      <p class="footer__head">{{ section.settings.menu_two.title }}</p>
+      <ul>{%- for link in section.settings.menu_two.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+    </nav>
+    <div>
+      <p class="footer__head">{{ section.settings.news_heading }}</p>
+      {%- form 'customer', id: 'FooterNewsletter' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="form-status" role="status">{{ 'footer.news_thanks' | t }}</p>
+        {%- else -%}
+          <div class="field">
+            <label for="FooterEmail">{{ 'footer.email' | t }}</label>
+            <div class="footer__news">
+              <input class="input" id="FooterEmail" type="email" name="contact[email]" autocomplete="email" required>
+              {%- assign t_footer_notify = 'footer.notify' | t -%}
+              {% render 'cap-button', label: t_footer_notify, type: 'submit', arrow: true, size: 'small' %}
+            </div>
+          </div>
+          {%- if form.errors -%}<p class="small" role="alert">{{ form.errors.translated_fields.email }} {{ form.errors.messages.email }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+      {%- if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_facebook != blank -%}
+        <p class="small" style="margin-top:22px;display:flex;gap:16px">
+          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}">Instagram</a>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}">TikTok</a>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}">Facebook</a>{%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="page-width">
+    <div class="disclaimer">{{ settings.disclaimer }}</div>
+    {%- if settings.logo_word != blank -%}
+      {{ settings.logo_word | image_url: width: 1600 | image_tag: class: 'footer__word', alt: '', loading: 'lazy', style: 'margin-top:40px' }}
+    {%- else -%}
+      <img class="footer__word" src="{{ 'logo-word.png' | asset_url }}" alt="" width="790" height="74" loading="lazy" style="margin-top:40px">
+    {%- endif -%}
+    <div class="footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.legal_name }}. {{ 'footer.secure' | t }}</span>
+      <ul class="footer__pay" aria-label="{{ 'footer.payments' | t }}">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "link_list", "id": "menu_one", "label": "First menu", "default": "footer" },
+    { "type": "link_list", "id": "menu_two", "label": "Second menu" },
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "Hear when a bottle is back in stock" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+{%- liquid
+  assign menu = section.settings.menu
+-%}
+<header class="site-header">
+  <div class="page-width site-header__inner">
+    <button class="menu-toggle" type="button" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-label="{{ 'header.menu' | t }}">{% render 'icon', name: 'menu', size: 24 %}</button>
+
+    <nav class="site-header__nav" aria-label="{{ 'header.primary' | t }}">
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+      <span class="logo__mark-wrap">
+        {%- if settings.logo_mark != blank -%}
+          {{ settings.logo_mark | image_url: height: 80 | image_tag: class: 'logo__mark', alt: '', loading: 'eager' }}
+        {%- else -%}
+          <img class="logo__mark" src="{{ 'logo-mark.png' | asset_url }}" alt="" width="193" height="281">
+        {%- endif -%}
+        {% render 'seasonal-hat' %}
+      </span>
+      {%- if settings.logo_word != blank -%}
+        {{ settings.logo_word | image_url: height: 40 | image_tag: class: 'logo__word', alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        <img class="logo__word" src="{{ 'logo-word.png' | asset_url }}" alt="{{ shop.name }}" width="790" height="74">
+      {%- endif -%}
+    </a>
+
+    <div class="site-header__tools">
+      <a class="hide-mobile" href="{{ routes.search_url }}">{{ 'header.search' | t }}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="hide-mobile" href="{{ routes.account_url }}">{{ 'header.account' | t }}</a>
+      {%- endif -%}
+      <a class="cart-link" href="{{ routes.cart_url }}" data-drawer-open="CartDrawer" aria-label="{{ 'header.cart' | t }}">
+        {{ 'header.bag' | t }} <span data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer drawer--left" id="MenuDrawer" aria-hidden="true">
+  <button class="drawer__scrim" type="button" data-drawer-close aria-label="{{ 'header.close_menu' | t }}" tabindex="-1"></button>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'header.menu' | t }}" tabindex="-1">
+    <div class="drawer__head">
+      <img class="logo__word" src="{{ 'logo-word-dark.png' | asset_url }}" alt="{{ shop.name }}" width="790" height="74" style="height:14px;width:auto">
+      <button class="icon-btn" type="button" data-drawer-close aria-label="{{ 'header.close_menu' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav class="drawer__body mobile-nav" aria-label="{{ 'header.primary' | t }}">
+      {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      <a href="{{ routes.search_url }}">{{ 'header.search' | t }}</a>
+      {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a>{%- endif -%}
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

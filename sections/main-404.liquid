@@ -1,0 +1,11 @@
+<section class="on-ink section-pad">
+  <div class="page-width" style="display:grid;gap:24px;justify-items:start">
+    <h1 class="display h-xl">{{ 'general.404_title' | t }}</h1>
+    <p class="lede">{{ 'general.404_text' | t }}</p>
+    {%- assign t_home = 'general.404_cta' | t -%}
+    {% render 'cap-button', label: t_home, href: routes.all_products_collection_url, arrow: true %}
+  </div>
+</section>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

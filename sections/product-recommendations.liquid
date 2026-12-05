@@ -1,0 +1,32 @@
+<section class="on-paper section-pad" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-width">
+      <h2 class="display h-l" style="margin-bottom:40px">{{ section.settings.heading }}</h2>
+      <div class="grid" style="--cols: 4">
+        {%- for rec in recommendations.products -%}
+          {% render 'product-card', product: rec, index: forloop.index, tone: 'dark' %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+<script>
+  (() => {
+    const el = document.querySelector('[data-recs]');
+    if (!el || el.children.length) return;
+    fetch(el.dataset.url).then((r) => r.text()).then((html) => {
+      const d = document.createElement('div'); d.innerHTML = html;
+      const inner = d.querySelector('[data-recs]');
+      if (inner && inner.innerHTML.trim()) el.innerHTML = inner.innerHTML; else el.remove();
+    }).catch(() => el.remove());
+  })();
+</script>
+{% schema %}
+{
+  "name": "Related perfumes",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "If you like this one" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

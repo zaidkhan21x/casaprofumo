@@ -1,0 +1,42 @@
+<section class="on-paper section-pad">
+  <div class="page-width" style="max-width:900px">
+    <h1 class="display h-xl" style="margin-bottom:30px">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <div class="empty-state">
+        <p class="lede">{{ 'cart.empty' | t }}</p>
+        {%- assign t_cont = 'cart.continue' | t -%}
+        {% render 'cap-button', label: t_cont, href: routes.all_products_collection_url, arrow: true %}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        {%- for item in cart.items -%}
+          <div class="cart-line">
+            {%- if item.image -%}{{ item.image | image_url: width: 180 | image_tag: class: 'cart-line__img', alt: '', loading: 'lazy' }}{%- else -%}<span class="cart-line__img" style="display:block"></span>{%- endif -%}
+            <div>
+              <div class="cart-line__vendor">{{ item.vendor }}</div>
+              <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}<div class="small muted">{{ item.variant.title }}</div>{%- endunless -%}
+              <div class="qty">
+                <button type="button" data-qty-step="-1" data-line="{{ forloop.index }}" aria-label="{{ 'cart.decrease' | t: title: item.product.title | escape }}">{% render 'icon', name: 'minus', size: 14 %}</button>
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}" aria-label="{{ 'cart.quantity' | t }}">
+                <button type="button" data-qty-step="1" data-line="{{ forloop.index }}" aria-label="{{ 'cart.increase' | t: title: item.product.title | escape }}">{% render 'icon', name: 'plus', size: 14 %}</button>
+              </div>
+            </div>
+            <div style="text-align:right;font-weight:600">{{ item.final_line_price | money }}</div>
+          </div>
+        {%- endfor -%}
+        <div style="display:grid;gap:14px;justify-items:end;margin-top:30px">
+          <div style="font-size:22px;font-weight:600">{{ 'cart.subtotal' | t }} {{ cart.total_price | money }}</div>
+          <p class="small muted">{{ 'cart.taxes_note' | t }}</p>
+          {%- assign t_check = 'cart.checkout' | t -%}
+          {%- capture total_cap -%}{{ cart.total_price | money }}{%- endcapture -%}
+          {% render 'cap-button', label: t_check, cap: total_cap, type: 'submit', name: 'checkout' %}
+          {%- if additional_checkout_buttons -%}<div>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

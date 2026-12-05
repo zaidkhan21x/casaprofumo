@@ -1,0 +1,19 @@
+<section class="on-ink section-pad" style="padding-top:40px">
+  <div class="page-width">
+    <h1 class="display h-xl" style="margin-bottom:48px">{{ 'collections.all_title' | t }}</h1>
+    <div class="grid" style="--cols: 3">
+      {%- for collection in collections -%}
+        <a class="card" href="{{ collection.url }}" style="text-decoration:none">
+          <span class="card__media">
+            {%- if collection.featured_image -%}{{ collection.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'bottle-placeholder', shape: forloop.index, tone: 'light', label: collection.title %}{%- endif -%}
+          </span>
+          <span class="card__title" style="margin-top:10px">{{ collection.title }}</span>
+          <span class="card__meta">{{ 'collections.count' | t: count: collection.products_count }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Collection list", "settings": [] }
+{% endschema %}

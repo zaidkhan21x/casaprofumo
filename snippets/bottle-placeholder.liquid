@@ -1,0 +1,39 @@
+{%- comment -%}
+  Neutral bottle drawing shown only until a real product photo is uploaded.
+  Accepts: shape (1-6), tone ('light' on dark backgrounds, 'dark' on light backgrounds), label.
+{%- endcomment -%}
+{%- liquid
+  assign s = shape | default: 1 | modulo: 6
+  if tone == 'dark'
+    assign stroke = 'var(--c-primary)'
+  else
+    assign stroke = 'var(--c-secondary)'
+  endif
+  case s
+    when 1
+      assign body = 'M40 80 Q40 70 50 70 L150 70 Q160 70 160 80 L160 280 Q160 290 150 290 L50 290 Q40 290 40 280 Z'
+      assign cap = '80,10,40,58'
+    when 2
+      assign body = 'M30 96 L170 96 L170 284 L30 284 Z'
+      assign cap = '75,40,50,54'
+    when 3
+      assign body = 'M50 112 Q50 82 100 82 Q150 82 150 112 L162 288 L38 288 Z'
+      assign cap = '85,12,30,68'
+    when 4
+      assign body = 'M62 110 Q62 76 100 76 Q138 76 138 110 L138 288 L62 288 Z'
+      assign cap = '88,0,24,74'
+    when 5
+      assign body = 'M100 82 L172 150 L152 288 L48 288 L28 150 Z'
+      assign cap = '80,30,40,50'
+    else
+      assign body = 'M100 95 C190 95 190 290 100 290 C10 290 10 95 100 95 Z'
+      assign cap = '82,28,36,66'
+  endcase
+  assign c = cap | split: ','
+-%}
+<svg viewBox="0 0 200 300" role="img" aria-label="{{ label | default: 'Bottle' | escape }} (photo coming soon)" preserveAspectRatio="xMidYMid meet">
+  <ellipse cx="100" cy="296" rx="78" ry="5" fill="#000" opacity=".35"/>
+  <rect x="{{ c[0] }}" y="{{ c[1] }}" width="{{ c[2] }}" height="{{ c[3] }}" rx="4" fill="{{ stroke }}" fill-opacity=".9"/>
+  <path d="{{ body }}" fill="{{ stroke }}" fill-opacity=".1" stroke="{{ stroke }}" stroke-opacity=".75" stroke-width="1.4"/>
+  <path d="{{ body }}" fill="{{ stroke }}" fill-opacity=".08" transform="translate(0 40) scale(1 .86)" transform-origin="100 290"/>
+</svg>

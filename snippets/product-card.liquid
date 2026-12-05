@@ -1,0 +1,45 @@
+{%- comment -%}
+  Accepts: product, index (for placeholder shape), tone ('dark' on light sections).
+  Finder data comes from tags like "family:fresh" and "when:night".
+{%- endcomment -%}
+{%- liquid
+  assign families = ''
+  assign whens = ''
+  for tag in product.tags
+    assign t = tag | downcase
+    if t contains 'family:'
+      assign families = families | append: ' ' | append: t | remove: 'family:'
+    elsif t contains 'when:'
+      assign whens = whens | append: ' ' | append: t | remove: 'when:'
+    endif
+  endfor
+  assign variant = product.selected_or_first_available_variant
+  assign size = product.metafields.custom.size_label.value | default: ''
+  if size == blank and variant.title != 'Default Title'
+    assign size = variant.title
+  endif
+  assign family_label = product.metafields.custom.scent_family.value | default: product.type
+-%}
+<article class="card" data-card data-family="{{ families | strip }}" data-when="{{ whens | strip }}">
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(max-width: 990px) 46vw, 22vw', alt: '' }}
+    {%- else -%}
+      {% render 'bottle-placeholder', shape: index, tone: tone, label: product.title %}
+    {%- endif -%}
+    {%- unless product.available -%}<span class="badge-sold">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+  </a>
+  <span class="card__vendor">{{ product.vendor }}</span>
+  <h3><a class="card__title" href="{{ product.url }}">{{ product.title }}</a></h3>
+  <span class="card__meta">{% if family_label != blank %}{{ family_label }}{% endif %}{% if family_label != blank and size != blank %}, {% endif %}{{ size }}</span>
+  {%- form 'product', product, data-quick-add: '' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}">
+    {%- capture price_cap -%}{{ variant.price | money }}{%- endcapture -%}
+    {%- if product.available -%}
+      {%- capture aria -%}aria-label="{{ 'products.add_named' | t: title: product.title | escape }}"{%- endcapture -%}
+      {%- assign t_products_add_short = 'products.add_short' | t -%}{% render 'cap-button', label: t_products_add_short, cap: price_cap, type: 'submit', size: 'small', block: true, attrs: aria %}
+    {%- else -%}
+      {%- assign t_products_sold_out = 'products.sold_out' | t -%}{% render 'cap-button', label: t_products_sold_out, cap: price_cap, type: 'button', size: 'small', block: true, disabled: true %}
+    {%- endif -%}
+  {%- endform -%}
+</article>

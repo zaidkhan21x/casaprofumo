@@ -1,0 +1,17 @@
+{%- comment -%}
+  Bottle-and-cap button. The label is the bottle, the cap holds a price or an arrow.
+  Accepts: label, href (renders <a>), cap (text for the cap), arrow (true shows an arrow in the cap),
+  type ('submit' | 'button'), name, disabled, size ('small'), block (true = full width), attrs (raw attributes).
+{%- endcomment -%}
+{%- capture classes -%}cap{% if size == 'small' %} cap--small{% endif %}{% if block %} cap--block{% endif %}{%- endcapture -%}
+{%- capture inner -%}
+  <span class="cap__body">{{ label }}</span>
+  <span class="cap__cap">
+    {%- if cap != blank -%}{{ cap }}{%- elsif arrow -%}{% render 'icon', name: 'arrow', size: 18 %}{%- else -%}{% render 'icon', name: 'plus', size: 16 %}{%- endif -%}
+  </span>
+{%- endcapture -%}
+{%- if href != blank -%}
+  <a class="{{ classes }}" href="{{ href }}" {{ attrs }}>{{ inner }}</a>
+{%- else -%}
+  <button class="{{ classes }}" type="{{ type | default: 'button' }}"{% if name %} name="{{ name }}"{% endif %}{% if disabled %} disabled aria-disabled="true"{% endif %} {{ attrs }}>{{ inner }}</button>
+{%- endif -%}

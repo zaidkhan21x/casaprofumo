@@ -1,0 +1,69 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Casa Profumo Nocturne",
+    "theme_version": "1.0.0",
+    "theme_author": "Casa Profumo",
+    "theme_documentation_url": "https://github.com/",
+    "theme_support_url": "https://github.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "paragraph", "content": "The store uses three colours only. Every tint on the site is made from these three." },
+      { "type": "color", "id": "color_primary", "label": "Primary (Nocturne)", "default": "#1A1220" },
+      { "type": "color", "id": "color_secondary", "label": "Secondary (Pearl)", "default": "#EEE8F0" },
+      { "type": "color", "id": "color_cta", "label": "Buttons (Ambra)", "default": "#F0A23B" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1100, "max": 1600, "step": 20, "unit": "px", "default": 1360 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo_mark", "label": "Leaf mark (light version, transparent PNG or SVG)", "info": "Leave empty to use the built-in Casa Profumo mark." },
+      { "type": "image_picker", "id": "logo_word", "label": "Wordmark (light version)", "info": "Leave empty to use the built-in wordmark." }
+    ]
+  },
+  {
+    "name": "Business details",
+    "settings": [
+      { "type": "paragraph", "content": "Shown in the footer and on the contact page. Must match Google Merchant Center exactly." },
+      { "type": "text", "id": "legal_name", "label": "Legal business name", "default": "[Legal business name]" },
+      { "type": "textarea", "id": "address", "label": "Business address", "default": "[Street address, City, State ZIP, United States]" },
+      { "type": "text", "id": "support_email", "label": "Support email", "default": "[support@yourdomain.com]" },
+      { "type": "text", "id": "support_phone", "label": "Support phone (optional)" },
+      { "type": "text", "id": "support_hours", "label": "Support hours", "default": "Monday to Friday, 9am to 5pm ET" },
+      { "type": "richtext", "id": "disclaimer", "label": "Independent retailer notice", "default": "<p>Casa Profumo is an independent retailer. We are not affiliated with, authorized by or endorsed by any of the brands we sell. All brand names and trademarks belong to their owners.</p>" }
+    ]
+  },
+  {
+    "name": "Products",
+    "settings": [
+      { "type": "paragraph", "content": "Notes come from product metafields custom.top_notes, custom.heart_notes and custom.base_notes. Scent finder filters read product tags such as family:fresh and when:night." },
+      { "type": "text", "id": "authenticity_line", "label": "Authenticity line on product pages", "default": "Genuine, new and factory-sealed in its original box." },
+      { "type": "text", "id": "shipping_line", "label": "Shipping line on product pages", "default": "Ships from our US warehouse by ground in [1–2] business days." },
+      { "type": "text", "id": "returns_line", "label": "Returns line on product pages", "default": "Unopened returns accepted within [30] days." },
+      { "type": "page", "id": "authenticity_page", "label": "Authenticity page" }
+    ]
+  },
+  {
+    "name": "Seasonal layer",
+    "settings": [
+      { "type": "checkbox", "id": "seasonal_enabled", "label": "Show holiday decorations", "default": true, "info": "Lights on the announcement bar and a hat on the leaf mark. Turn off after the holidays; nothing else changes." }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_card.title' | t }} &ndash; {{ shop.name }}</title>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  <style>:root{--c-primary:{{ settings.color_primary }};--c-secondary:{{ settings.color_secondary }};--c-cta:{{ settings.color_cta }};--c-primary-rgb:{{ settings.color_primary.red }},{{ settings.color_primary.green }},{{ settings.color_primary.blue }};--c-secondary-rgb:{{ settings.color_secondary.red }},{{ settings.color_secondary.green }},{{ settings.color_secondary.blue }};}</style>
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="on-ink" style="min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px">
+    <div style="display:grid;gap:20px;justify-items:center">
+      <img src="{{ 'logo-mark.png' | asset_url }}" alt="{{ shop.name }}" style="height:100px;width:auto">
+      <h1 class="display h-l">{{ gift_card.initial_value | money }} {{ 'gift_card.title' | t }}</h1>
+      {%- if gift_card.expired or gift_card.enabled == false -%}<p>{{ 'gift_card.expired' | t }}</p>{%- endif -%}
+      <p class="lede">{{ 'gift_card.balance' | t }} {{ gift_card.balance | money }}</p>
+      <p style="font-size:28px;letter-spacing:.1em;font-weight:600">{{ gift_card.code | format_code }}</p>
+      {%- if gift_card.pass_url -%}<a class="link" href="{{ gift_card.pass_url }}">{{ 'gift_card.wallet' | t }}</a>{%- endif -%}
+      {% render 'cap-button', label: shop.name, href: shop.url, arrow: true %}
+    </div>
+  </main>
+</body>
+</html>

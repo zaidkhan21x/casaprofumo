@@ -1,0 +1,173 @@
+{%- liquid
+  assign products = section.settings.products
+  if products == blank and collections.all.products.size > 0
+    assign products = collections.all.products | slice: 0, 6
+  endif
+  assign count = products.size | default: 0
+  if section.settings.poster != blank
+    assign poster = section.settings.poster | image_url: width: 1920
+  else
+    assign poster = 'hero-poster.jpg' | asset_url
+  endif
+-%}
+
+<section
+  class="hero"
+  data-hero
+  data-auto="{{ section.settings.auto_seconds }}"
+  style="--count: {{ count | at_least: 1 }}; --auto: {{ section.settings.auto_seconds }}s;"
+  aria-label="{{ section.settings.heading | strip_html | escape }}"
+>
+  <div class="hero__bg" style="background-image: url('{{ poster }}');"></div>
+  <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+  {%- if section.settings.ghost_text -%}
+    <div class="hero__ghost" data-hero-ghost aria-hidden="true">
+      {%- if count > 0 -%}<span>{{ products.first.title | escape }}</span>{%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="page-width hero__inner">
+    <div class="hero__copy">
+      <h1 class="display h-xl">{{ section.settings.heading }}</h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="lede">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+      <div class="hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          {% render 'cap-button', label: section.settings.button_label, href: section.settings.button_link, arrow: true %}
+        {%- endif -%}
+        {%- if section.settings.link_label != blank -%}
+          <a class="link" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">{{ section.settings.link_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="hero__stage" data-hero-stage>
+      {%- for product in products -%}
+        {%- liquid
+          assign top = product.metafields.custom.top_notes.value | default: product.metafields.custom.top_notes
+          assign heart = product.metafields.custom.heart_notes.value | default: product.metafields.custom.heart_notes
+          assign base = product.metafields.custom.base_notes.value | default: product.metafields.custom.base_notes
+          assign size = product.metafields.custom.size_label.value | default: product.selected_or_first_available_variant.title
+          if size == 'Default Title'
+            assign size = ''
+          endif
+        -%}
+        <div
+          class="hero__product{% if forloop.first %} is-active{% endif %}"
+          data-hero-product
+          data-index="{{ forloop.index0 }}"
+          data-title="{{ product.title | escape }}"
+          {% unless forloop.first %}aria-hidden="true"{% endunless %}
+        >
+          <div class="hero__bottle" data-hero-bottle>
+            <div class="hero__tilt" data-hero-tilt>
+              <div class="hero__float">
+                <div class="mist" aria-hidden="true">{%- for i in (1..12) -%}<i></i>{%- endfor -%}</div>
+                <a href="{{ product.url }}" tabindex="-1" aria-hidden="true" style="display:block;width:100%;height:100%;">
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 900 | image_tag:
+                      loading: 'eager',
+                      fetchpriority: 'high',
+                      widths: '360, 540, 720, 900',
+                      sizes: '(max-width: 990px) 62vw, 360px',
+                      alt: product.featured_image.alt | default: product.title
+                    }}
+                  {%- else -%}
+                    {% render 'bottle-placeholder', shape: forloop.index, tone: 'light', label: product.title %}
+                  {%- endif -%}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {%- if top != blank -%}
+            <p class="hero__note hero__note--1"><small>{{ 'sections.hero.note_top' | t }}</small><span>{{ top }}</span></p>
+          {%- endif -%}
+          {%- if heart != blank -%}
+            <p class="hero__note hero__note--2"><small>{{ 'sections.hero.note_heart' | t }}</small><span>{{ heart }}</span></p>
+          {%- endif -%}
+          {%- if base != blank -%}
+            <p class="hero__note hero__note--3"><small>{{ 'sections.hero.note_base' | t }}</small><span>{{ base }}</span></p>
+          {%- endif -%}
+
+          <a class="hero__meta" href="{{ product.url }}" style="text-decoration:none">
+            <span class="vendor">{{ product.vendor }}</span>
+            <span class="name">{{ product.title }}</span>
+            <span class="size">{% if size != blank %}{{ size }}, {% endif %}{{ product.price | money }}</span>
+          </a>
+        </div>
+      {%- else -%}
+        <div class="hero__product is-active" data-hero-product data-index="0" data-title="">
+          <div class="hero__bottle" data-hero-bottle><div class="hero__tilt" data-hero-tilt><div class="hero__float">
+            <div class="mist" aria-hidden="true">{%- for i in (1..12) -%}<i></i>{%- endfor -%}</div>
+            {% render 'bottle-placeholder', shape: 1, tone: 'light', label: 'Perfume' %}
+          </div></div></div>
+          <p class="hero__note hero__note--1"><small>{{ 'sections.hero.note_top' | t }}</small><span>Bergamot</span></p>
+          <p class="hero__note hero__note--2"><small>{{ 'sections.hero.note_heart' | t }}</small><span>Sea notes</span></p>
+          <p class="hero__note hero__note--3"><small>{{ 'sections.hero.note_base' | t }}</small><span>Cedar, musk</span></p>
+        </div>
+      {%- endfor -%}
+
+      {%- if section.settings.show_spray -%}
+        <div class="spray">
+          <button
+            type="button"
+            class="spray__btn"
+            data-spray
+            aria-label="{{ 'sections.hero.spray_aria' | t }}"
+            aria-pressed="false"
+          >
+            <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="36" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/>
+              <circle class="spray__ring" cx="40" cy="40" r="36" fill="none" stroke="var(--c-cta)" stroke-width="3"/>
+            </svg>
+            {% render 'icon', name: 'atomizer', size: 26 %}
+          </button>
+          <span class="spray__label"><b>{{ 'sections.hero.spray_title' | t }}</b><span class="muted">{{ 'sections.hero.spray_sub' | t }}</span></span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if count > 1 -%}
+    <nav class="hero__rail" aria-label="{{ 'sections.hero.rail_label' | t }}">
+      <ol class="page-width">
+        {%- for product in products -%}
+          <li>
+            <button type="button" data-hero-pick="{{ forloop.index0 }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span class="vendor">{{ product.vendor }}</span>
+              <span class="name">{{ product.title }}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </nav>
+  {%- endif -%}
+  <span class="hero__scroll" aria-hidden="true"></span>
+</section>
+
+<script src="{{ 'hero.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Hero: hold to spray",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Designer perfume, sealed in its box, for less." },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Authentic bottles from the houses you already know, shipped from our US warehouse. Hold the button by the bottle to see how it smells." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Find your scent" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "link_label", "label": "Second link label", "default": "Shop every bottle" },
+    { "type": "url", "id": "link_url", "label": "Second link" },
+    { "type": "product_list", "id": "products", "label": "Perfumes in the hero", "limit": 8, "info": "The hero cycles through these. Notes come from the custom.top_notes, heart_notes and base_notes metafields." },
+    { "type": "range", "id": "auto_seconds", "label": "Seconds per perfume", "min": 4, "max": 14, "step": 1, "unit": "s", "default": 7 },
+    { "type": "checkbox", "id": "show_spray", "label": "Show hold-to-spray button", "default": true },
+    { "type": "checkbox", "id": "ghost_text", "label": "Show the perfume name in outline behind the bottle", "default": true },
+    { "type": "image_picker", "id": "poster", "label": "Fallback background", "info": "Shown while the moving background loads, and on devices that can't run it." }
+  ],
+  "presets": [{ "name": "Hero: hold to spray" }]
+}
+{% endschema %}

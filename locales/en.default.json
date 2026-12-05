@@ -1,0 +1,111 @@
+{
+  "accessibility": { "skip": "Skip to content" },
+  "general": {
+    "page": "Page {{ page }}",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "404_title": "This bottle isn't on the shelf",
+    "404_text": "The page you followed has moved or no longer exists.",
+    "404_cta": "See every perfume"
+  },
+  "header": {
+    "menu": "Menu",
+    "close_menu": "Close menu",
+    "primary": "Main",
+    "search": "Search",
+    "account": "Account",
+    "bag": "Bag",
+    "cart": "Open your bag"
+  },
+  "cart": {
+    "title": "Your bag",
+    "close": "Close your bag",
+    "empty": "Your bag is empty.",
+    "continue": "Find a perfume",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping are added at checkout.",
+    "checkout": "Check out",
+    "view": "View bag",
+    "quantity": "Quantity",
+    "decrease": "Remove one {{ title }}",
+    "increase": "Add one more {{ title }}",
+    "decrease_simple": "Decrease quantity",
+    "increase_simple": "Increase quantity",
+    "added": "Added to your bag",
+    "error": "That didn't go into your bag. Please try again."
+  },
+  "products": {
+    "add_short": "Add",
+    "add_named": "Add {{ title }} to your bag",
+    "add_to_bag": "Add to bag",
+    "sold_out": "Sold out",
+    "sale_price": "Sale price",
+    "regular_price": "Regular price",
+    "sealed_new": "New and factory-sealed.",
+    "notes": "How it smells over time",
+    "about": "About this perfume",
+    "how_we_source": "How we source",
+    "show_image": "Show image {{ n }}"
+  },
+  "collections": {
+    "sort": "Sort by",
+    "empty": "Nothing here yet.",
+    "all_title": "Collections",
+    "count": {
+      "one": "{{ count }} perfume",
+      "other": "{{ count }} perfumes"
+    }
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search perfumes",
+    "placeholder": "Try a brand or a scent, like Dior or vanilla",
+    "submit": "Search",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    }
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "order": "Order number (if you have one)",
+    "message": "Message",
+    "send": "Send message",
+    "thanks": "Thanks. We'll reply within one business day."
+  },
+  "footer": {
+    "email": "Email address",
+    "notify": "Notify me",
+    "news_thanks": "You're on the list.",
+    "payments": "Payment methods we accept",
+    "secure": "Secure checkout by Shopify. Prices in USD."
+  },
+  "password": { "label": "Store password", "enter": "Enter" },
+  "gift_card": {
+    "title": "gift card",
+    "balance": "Remaining balance",
+    "expired": "This gift card has expired or is disabled.",
+    "wallet": "Add to Apple Wallet"
+  },
+  "sections": {
+    "hero": {
+      "note_top": "First you smell",
+      "note_heart": "Then it settles into",
+      "note_base": "Hours later, it leaves",
+      "rail_label": "Featured perfumes",
+      "spray_aria": "Press and hold to spray and see the notes",
+      "spray_title": "Hold to spray",
+      "spray_sub": "and watch the notes open"
+    },
+    "finder": {
+      "family": "Scent type",
+      "when": "Occasion",
+      "hint": "Tap the underlined words.",
+      "none": "Nothing on the shelf fits that yet. Try another word.",
+      "one": "1 perfume fits.",
+      "many": "[count] perfumes fit."
+    }
+  }
+}

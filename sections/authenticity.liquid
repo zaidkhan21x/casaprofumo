@@ -1,0 +1,49 @@
+<section class="on-ink section-pad">
+  <div class="page-width">
+    <h2 class="display h-l" style="max-width:16ch">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}<div class="lede" style="margin:18px 0 64px;max-width:60ch">{{ section.settings.text }}</div>{%- endif -%}
+    <ol class="proof">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <div class="proof__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 700, 900', sizes: '(max-width: 990px) 100vw, 30vw' }}
+            {%- else -%}
+              <span class="muted">{{ block.settings.placeholder }}</span>
+            {%- endif -%}
+          </div>
+          <h3>{{ forloop.index }}. {{ block.settings.title }}</h3>
+          <div>{{ block.settings.text }}</div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.link_label != blank -%}
+      <p style="margin-top:40px"><a class="link" href="{{ section.settings.link_url }}">{{ section.settings.link_label }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Authenticity steps",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sealed when it leaves us. Here is how you can check." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every bottle is the genuine product from its fashion house, new and unopened in its original box, bought in bulk from established retail and wholesale channels. We hold the purchase invoices for every bottle we sell.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "How we source our perfume" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo (your own photo)" },
+        { "type": "text", "id": "placeholder", "label": "Photo note shown until you add one", "default": "Photo: the box in its factory wrap" },
+        { "type": "text", "id": "title", "label": "Title", "default": "The wrap is unbroken" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Factory cellophane, tight on every edge.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Authenticity steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

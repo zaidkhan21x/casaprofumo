@@ -1,0 +1,11 @@
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+-%}
+<span class="price" data-price>
+  {%- if target.compare_at_price > target.price -%}
+    <span class="visually-hidden">{{ 'products.sale_price' | t }}</span>{{ target.price | money }}
+    <s><span class="visually-hidden">{{ 'products.regular_price' | t }}</span>{{ target.compare_at_price | money }}</s>
+  {%- else -%}
+    {{ target.price | money }}
+  {%- endif -%}
+</span>
