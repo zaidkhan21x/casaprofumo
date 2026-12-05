@@ -134,16 +134,17 @@ main:focus { outline: none; }
 @keyframes bottle-in { from { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(10px) drop-shadow(0 40px 40px rgba(0,0,0,.45)); } to { opacity: 1; transform: none; } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 .hero__sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: linear-gradient(100deg, transparent 30%, rgba(var(--c-secondary-rgb), .55) 48%, transparent 62%); background-size: 260% 100%; background-position: var(--sheen, 60%) 0; transition: background-position 700ms var(--ease-out); -webkit-mask: var(--bottle-mask, none); }
-.hero__meta { position: absolute; left: 0; bottom: 6%; display: grid; gap: 2px; }
+.hero__meta { position: absolute; left: 0; bottom: 6%; display: grid; gap: 2px; transition: opacity 300ms ease, filter 300ms ease; }
+.is-spraying .hero__meta { opacity: 0; filter: blur(6px); }
 .hero__meta .vendor { font-size: 14px; opacity: .75; }
 .hero__meta .name { font-family: var(--f-display); font-size: 30px; line-height: 1.05; }
 .hero__meta .size { font-size: 14px; opacity: .75; }
-.hero__note { position: absolute; max-width: 230px; opacity: 0; transform: translateY(12px); filter: blur(8px); transition: opacity 200ms ease-out, transform 200ms ease-out, filter 200ms ease-out; pointer-events: none; }
+.hero__note { position: absolute; max-width: 270px; opacity: 0; transform: translateY(12px); filter: blur(8px); transition: opacity 200ms ease-out, transform 200ms ease-out, filter 200ms ease-out; pointer-events: none; }
 .hero__note small { display: block; font-size: 13px; opacity: .75; }
 .hero__note span { font-family: var(--f-display); font-style: italic; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; }
 .hero__note--1 { left: 0; top: 10%; }
 .hero__note--2 { right: 0; top: 34%; text-align: right; }
-.hero__note--3 { left: 6%; top: 62%; }
+.hero__note--3 { left: 4%; top: 58%; }
 .is-spraying .hero__note { opacity: 1; transform: none; filter: blur(0); transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out), filter 800ms var(--ease-out); }
 .is-spraying .hero__note--1 { transition-delay: 150ms; }
 .is-spraying .hero__note--2 { transition-delay: 750ms; }
@@ -180,7 +181,7 @@ main:focus { outline: none; }
 .hero.is-paused .hero__rail button[aria-current="true"]::before { animation-play-state: paused; }
 @keyframes rail { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hero__rail .vendor { display: block; font-size: 13px; opacity: .75; }
-.hero__rail .name { display: block; font-family: var(--f-display); font-size: clamp(18px, 1.7vw, 24px); line-height: 1.15; margin-top: 2px; }
+.hero__rail .name { display: block; font-family: var(--f-display); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.15; margin-top: 2px; }
 .hero__scroll { position: absolute; left: 50%; bottom: 112px; width: 1px; height: 46px; background: linear-gradient(var(--c-secondary), transparent); opacity: .4; transform-origin: top; animation: drip 2.4s var(--ease-in-out) infinite; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
