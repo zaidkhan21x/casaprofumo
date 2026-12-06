@@ -5,7 +5,7 @@
     "authenticity": {
       "type": "authenticity",
       "blocks": {
-        "s1": { "type": "step", "settings": { "placeholder": "Photo: the box still in its factory wrap", "title": "The wrap is unbroken", "text": "<p>Factory cellophane, tight on every edge. We never open, test or repack a bottle.</p>" } },
+        "s1": { "type": "step", "settings": { "placeholder": "Photo: the sealed box", "title": "The seal is unbroken", "text": "<p>Factory seal or cellophane, tight on every edge. We never open, test or repack a bottle.</p>" } },
         "s2": { "type": "step", "settings": { "placeholder": "Photo: matching batch codes on box and bottle", "title": "The batch codes match", "text": "<p>The code printed under the box matches the one on the bottle. We never sell bottles with codes removed.</p>" } },
         "s3": { "type": "step", "settings": { "placeholder": "Photo: a packed order leaving the warehouse", "title": "If anything is off, we take it back", "text": "<p>If you ever doubt a bottle, write to us within [30] days. We refund unopened bottles in full.</p>" } }
       },

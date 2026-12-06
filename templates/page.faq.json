@@ -8,7 +8,7 @@
         "q3": { "type": "question", "settings": { "question": "Why are your prices lower than department stores?", "answer": "<p>We buy in bulk, keep a small range and run a lean online shop. [Adjust this answer to your real pricing story.]</p>" } },
         "q4": { "type": "question", "settings": { "question": "Where do you ship from, and where can you ship to?", "answer": "<p>From our warehouse in [City, State]. Perfume is a flammable liquid, so it travels by ground only. We ship to the 48 contiguous states. We can't ship to Alaska, Hawaii, Puerto Rico, APO/FPO addresses or outside the US.</p>" } },
         "q5": { "type": "question", "settings": { "question": "How do I check a batch code?", "answer": "<p>Look for the short code printed or embossed under the box and on the bottle. They should match. You can enter it on an independent batch-code checker such as [name a site] to see the production date.</p>" } },
-        "q6": { "type": "question", "settings": { "question": "Can I return a bottle?", "answer": "<p>Unopened bottles in their sealed wrap can be returned within [30] days of delivery. See the <a href=\"/policies/refund-policy\">refund policy</a> for the details.</p>" } }
+        "q6": { "type": "question", "settings": { "question": "Can I return a bottle?", "answer": "<p>Unopened, unused bottles in their original box and seal can be returned within [30] days of delivery. See the <a href=\"/policies/refund-policy\">refund policy</a> for the details.</p>" } }
       },
       "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
       "settings": { "heading": "Questions people ask us" }
