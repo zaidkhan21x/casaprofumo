@@ -50,7 +50,9 @@ Drafts are in `docs/`. Replace every `[bracket]` first.
 - *Theme settings › Business details*: legal name, address, email, phone. These show in the footer and contact page and must match Merchant Center.
 
 ### 6. Menus
-- `main-menu`: Find your scent (`/#finder`), Women, Men, Brands (collections).
+- `main-menu` (keep it to four links; the header has no dropdowns): **Find your scent** (`/#finder`), **Shop all** (`/collections/all`), **Men** (collection), **Unisex** (collection).
+  Add **Women** back only when you stock enough women's fragrances to fill a collection, and **Brands** once you carry more than four or five houses.
+- Collections to create (Products › Collections, type *Automated*): **Men** = tag is equal to `men`; **Unisex** = tag is equal to `unisex`. Shop all exists already.
 - `footer`: Shipping, Returns and refunds, Terms, Privacy, Contact, Questions, How we source.
 
 ### 7. Shipping settings
