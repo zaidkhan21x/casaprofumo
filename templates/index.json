@@ -7,7 +7,7 @@
       "blocks": {
         "s1": { "type": "step", "settings": { "placeholder": "Photo: the sealed box", "title": "The seal is unbroken", "text": "<p>Factory seal or cellophane, tight on every edge. We never open, test or repack a bottle.</p>" } },
         "s2": { "type": "step", "settings": { "placeholder": "Photo: matching batch codes on box and bottle", "title": "The batch codes match", "text": "<p>The code printed under the box matches the one on the bottle. We never sell bottles with codes removed.</p>" } },
-        "s3": { "type": "step", "settings": { "placeholder": "Photo: a packed order leaving the warehouse", "title": "If anything is off, we take it back", "text": "<p>If you ever doubt a bottle, write to us within [30] days. We refund unopened bottles in full.</p>" } }
+        "s3": { "type": "step", "settings": { "placeholder": "Photo: a packed order leaving the warehouse", "title": "If anything is off, we take it back", "text": "<p>If you ever doubt a bottle, write to us within 15 days. We refund unopened bottles in full.</p>" } }
       },
       "block_order": ["s1", "s2", "s3"],
       "settings": { "link_url": "/pages/authenticity" }
@@ -15,8 +15,8 @@
     "info": {
       "type": "info-columns",
       "blocks": {
-        "c1": { "type": "column", "settings": { "title": "Delivery", "text": "<p>Shipped from our US warehouse by USPS Ground Advantage or UPS Ground, usually within [1–2] business days. Free over [$75].</p>", "link_label": "Shipping policy", "link": "/policies/shipping-policy" } },
-        "c2": { "type": "column", "settings": { "title": "Returns", "text": "<p>Unopened bottles can come back within [30] days of delivery for a full refund.</p>", "link_label": "Refund policy", "link": "/policies/refund-policy" } },
+        "c1": { "type": "column", "settings": { "title": "Delivery", "text": "<p>Shipped from our US warehouse by USPS Ground Advantage or UPS Ground, usually within 1–3 business days. Free over $50.</p>", "link_label": "Shipping policy", "link": "/policies/shipping-policy" } },
+        "c2": { "type": "column", "settings": { "title": "Returns", "text": "<p>Unopened bottles can come back within 15 days of delivery for a full refund.</p>", "link_label": "Refund policy", "link": "/policies/refund-policy" } },
         "c3": { "type": "column", "settings": { "title": "Questions", "text": "<p>Write to us any time. A real person answers within one business day.</p>", "link_label": "Contact us", "link": "/pages/contact" } }
       },
       "block_order": ["c1", "c2", "c3"],

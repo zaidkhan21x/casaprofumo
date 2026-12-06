@@ -7,7 +7,7 @@
         <img class="footer__mark" src="{{ 'logo-mark.png' | asset_url }}" alt="{{ shop.name }}" width="193" height="281" loading="lazy">
       {%- endif -%}
       <address>
-        {{ settings.legal_name }}<br>
+        {{ shop.name }}<br>
         {{ settings.address | newline_to_br }}<br>
         <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>
         {%- if settings.support_phone != blank -%}<br><a href="tel:{{ settings.support_phone | remove: ' ' }}">{{ settings.support_phone }}</a>{%- endif -%}
@@ -56,7 +56,7 @@
       <img class="footer__word" src="{{ 'logo-word.png' | asset_url }}" alt="" width="790" height="74" loading="lazy" style="margin-top:40px">
     {%- endif -%}
     <div class="footer__bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.legal_name }}. {{ 'footer.secure' | t }}</span>
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.secure' | t }}</span>
       <ul class="footer__pay" aria-label="{{ 'footer.payments' | t }}">
         {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
       </ul>

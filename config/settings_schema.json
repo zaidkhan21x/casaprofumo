@@ -34,9 +34,9 @@
     "name": "Business details",
     "settings": [
       { "type": "paragraph", "content": "Shown in the footer and on the contact page. Must match Google Merchant Center exactly." },
-      { "type": "text", "id": "legal_name", "label": "Legal business name", "default": "[Legal business name]" },
-      { "type": "textarea", "id": "address", "label": "Business address", "default": "[Street address, City, State ZIP, United States]" },
-      { "type": "text", "id": "support_email", "label": "Support email", "default": "[support@yourdomain.com]" },
+      { "type": "text", "id": "legal_name", "label": "Legal business name", "default": "Casa Profumo" },
+      { "type": "textarea", "id": "address", "label": "Business address", "default": "1120 Bedford Avenue, Brooklyn, NY 11216, United States" },
+      { "type": "text", "id": "support_email", "label": "Support email", "default": "contact@casaperfumo.com" },
       { "type": "text", "id": "support_phone", "label": "Support phone (optional)" },
       { "type": "text", "id": "support_hours", "label": "Support hours", "default": "Monday to Friday, 9am to 5pm ET" },
       { "type": "richtext", "id": "disclaimer", "label": "Independent retailer notice", "default": "<p>Casa Profumo is an independent retailer. We are not affiliated with, authorized by or endorsed by any of the brands we sell. All brand names and trademarks belong to their owners.</p>" }
@@ -47,8 +47,8 @@
     "settings": [
       { "type": "paragraph", "content": "Notes come from product metafields custom.top_notes, custom.heart_notes and custom.base_notes. Scent finder filters read product tags such as family:fresh and when:night." },
       { "type": "text", "id": "authenticity_line", "label": "Authenticity line on product pages", "default": "Genuine, new and factory-sealed in its original box." },
-      { "type": "text", "id": "shipping_line", "label": "Shipping line on product pages", "default": "Ships from our US warehouse by ground in [1–2] business days." },
-      { "type": "text", "id": "returns_line", "label": "Returns line on product pages", "default": "Unopened returns accepted within [30] days." },
+      { "type": "text", "id": "shipping_line", "label": "Shipping line on product pages", "default": "Ships from our US warehouse by ground in 1–3 business days." },
+      { "type": "text", "id": "returns_line", "label": "Returns line on product pages", "default": "Unopened returns accepted within 15 days." },
       { "type": "page", "id": "authenticity_page", "label": "Authenticity page" }
     ]
   },
