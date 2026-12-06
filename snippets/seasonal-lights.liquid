@@ -1,9 +1,11 @@
 {%- if settings.seasonal_enabled -%}
-  <svg class="seasonal-lights" viewBox="0 0 1440 22" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 2 Q60 18 120 2 T240 2 T360 2 T480 2 T600 2 T720 2 T840 2 T960 2 T1080 2 T1200 2 T1320 2 T1440 2" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+  <svg class="seasonal-lights" viewBox="0 0 1440 30" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 3 Q60 22 120 3 T240 3 T360 3 T480 3 T600 3 T720 3 T840 3 T960 3 T1080 3 T1200 3 T1320 3 T1440 3" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>
+    {%- assign colors = 'red,amber,green,pearl' | split: ',' -%}
     {%- for i in (0..23) -%}
       {%- assign x = i | times: 60 | plus: 30 -%}
-      <circle class="seasonal-bulb" cx="{{ x }}" cy="10" r="3"/>
+      {%- assign c = i | modulo: 4 -%}
+      <circle class="seasonal-bulb seasonal-bulb--{{ colors[c] }}" cx="{{ x }}" cy="14" r="5.5"/>
     {%- endfor -%}
   </svg>
 {%- endif -%}
