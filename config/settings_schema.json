@@ -35,8 +35,8 @@
     "settings": [
       { "type": "paragraph", "content": "Shown in the footer and on the contact page. Must match Google Merchant Center exactly." },
       { "type": "text", "id": "legal_name", "label": "Legal business name", "default": "Casa Profumo" },
-      { "type": "textarea", "id": "address", "label": "Business address", "default": "1120 Bedford Avenue, Brooklyn, NY 11216, United States" },
-      { "type": "text", "id": "support_email", "label": "Support email", "default": "contact@casaperfumo.com" },
+      { "type": "textarea", "id": "address", "label": "Business address", "default": "1120 Bedford Avenue, Brooklyn, NY 11210, United States" },
+      { "type": "text", "id": "support_email", "label": "Support email", "default": "contact@casaprofumo.com" },
       { "type": "text", "id": "support_phone", "label": "Support phone (optional)" },
       { "type": "text", "id": "support_hours", "label": "Support hours", "default": "Monday to Friday, 9am to 5pm ET" },
       { "type": "richtext", "id": "disclaimer", "label": "Independent retailer notice", "default": "<p>Casa Profumo is an independent retailer. We are not affiliated with, authorized by or endorsed by any of the brands we sell. All brand names and trademarks belong to their owners.</p>" }
