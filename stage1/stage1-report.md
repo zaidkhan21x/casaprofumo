@@ -191,7 +191,25 @@ Your brief says not to write new policies. The Casa Profumo drafts in `docs/` ar
 
 ## F. Design slop prevention
 
-**Your list:** **I haven't received it.** It wasn't among the attachments (the 8 files are screenshots) and isn't in the repository. Please send it. I won't treat the checklist below as complete until your list is merged into it.
+**Your list (received 15 Dec: "17 Design Polish Tips"). These are mandatory:**
+
+1. Fewer alignment lines: line things up on a few shared edges, not many slightly different ones.
+2. Meta tags and a preview image: every page has a proper title, description and share image.
+3. Animation at 24 frames per second or more: nothing choppy.
+4. All shades the same hue: tints of a colour keep the same hue rather than drifting.
+5. Buttons on one line: button labels never wrap onto two lines.
+6. Eased gradients: any gradient fades smoothly, with no visible band.
+7. Slashed zeros in code: in any code or monospace text, zero is told apart from the letter O.
+8. Fade overlaps as a group: overlapping layers fade together, not one by one.
+9. Highlights stick out: the one thing meant to stand out clearly does.
+10. Use my design system: one set of colours, type and spacing, used everywhere.
+11. Keep the focus ring: keyboard users always see where they are.
+12. Nothing scrolls sideways: no horizontal scrolling on any screen size.
+13. No thin small text: small text is never in a light weight.
+14. Urgency in words: if something is time-limited, say so in words, not with fake timers or flashing.
+15. Full screens in svh: full-height sections fit the visible phone screen (the browser bar doesn't cut them off).
+16. Tint shadows on colour: shadows on coloured backgrounds take a hint of that colour, not plain grey.
+17. Hang the quote marks: quotation marks sit just outside the text edge so the words stay aligned.
 
 **My checklist (patterns I commonly produce, and others to avoid):**
 
@@ -264,6 +282,16 @@ The test for each element: *"Would a strong retail design team deliberately choo
 - **Skincare:** size → price → Add to cart, then separate panels for ingredients, directions and warnings, each shown only if verified.
 
 ---
+
+## Decisions received (15 Dec 2026)
+
+- Remove the earlier Casa Profumo files and start from scratch. **Done in the repository** (they remain in git history). Logo and images will be uploaded later by you.
+- Use **10 skincare products** at the start; add more later.
+- Terms of Service and policies: copy from **popshoptrends.com**. Shipping and related policies: from **NTG**.
+- Address: **Brooklyn**.
+- Prices will be changed after the products are in Shopify.
+- Remove duplicates.
+- The four Pinterest links in the message all work: Agrumea, Storeco, product listing, Halvard.
 
 ## H. Decisions I need from you
 
