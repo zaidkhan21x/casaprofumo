@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Profumo — Stage 2 design concepts</title>
+<meta name="description" content="Three design directions for the new Casa Profumo store: homepage, collection and product pages for fragrance, bags and skincare.">
+<meta property="og:title" content="Casa Profumo — Stage 2 design concepts">
+<meta property="og:description" content="Three design directions for review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Public+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Archivo:wdth,wght@112,500;112,700;112,800;125,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Presentation chrome (not part of the store design) ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#E6E6E3;color:#1A1A1A;overflow-x:clip}
+.chrome{position:sticky;top:0;z-index:50;background:#1A1A1A;color:#F2F2F0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 18px}
+.chrome b{font-weight:600;margin-right:4px}
+.seg{display:flex;gap:2px;background:#333;padding:2px;border-radius:6px}
+.seg button{font:500 13px/1 system-ui,sans-serif;color:#DDD;background:none;border:0;padding:8px 11px;border-radius:5px;cursor:pointer;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}
+.seg button[aria-pressed=true]{background:#F2F2F0;color:#111}
+.seg button:focus-visible,.chrome a:focus-visible{outline:2px solid #8FB8FF;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;padding:22px;align-items:start}
+@media (max-width:1100px){.stage{grid-template-columns:1fr}}
+.frame{background:#fff;margin-inline:auto;width:100%;max-width:1280px;box-shadow:0 1px 2px rgb(0 0 0/.08),0 12px 40px rgb(0 0 0/.10);overflow:hidden}
+.frame.mobile{max-width:390px;border-radius:28px;border:10px solid #1A1A1A}
+.notes{background:#fff;padding:20px 22px;border-radius:8px;position:sticky;top:70px;max-height:calc(100svh - 90px);overflow:auto}
+.notes h2{font-size:18px;margin-bottom:4px}.notes h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:18px 0 6px;font-weight:600}
+.notes p,.notes li{font-size:14px;color:#333}.notes ul{padding-left:18px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}.sw span{display:flex;flex-direction:column;font:12px/1.3 ui-monospace,monospace;color:#444;width:72px}.sw i{height:40px;border-radius:4px;border:1px solid rgb(0 0 0/.12);margin-bottom:4px}
+.rec{display:inline-block;background:#1F6F43;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+.disclaimer{font-size:13px;color:#444;padding:0 22px 22px;max-width:1280px}
+
+/* ---------- Store design system: shared skeleton, tokens per direction ---------- */
+.site{container-type:inline-size;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-feature-settings:"zero" 1}
+.site *:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.site img{display:block;max-width:100%}
+.site a{color:inherit;text-decoration:none}
+.site h1,.site h2,.site h3{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dls);line-height:1.02;text-wrap:balance;color:var(--ink)}
+.site p{text-wrap:pretty}
+.wrap{padding-inline:var(--gut);max-width:1280px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--body);padding:16px 26px;border:1.5px solid var(--act);background:var(--act);color:var(--on-act);border-radius:var(--r);cursor:pointer;transition:transform 140ms var(--ease),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn[disabled]{background:var(--mute-bg);border-color:var(--mute-bg);color:var(--mute);cursor:not-allowed}
+.btn.block{width:100%}
+.price{font-weight:600}.was{color:var(--mute);text-decoration:line-through;font-weight:400;margin-left:8px}.save{color:var(--sale);font-weight:600;margin-left:8px}
+.meta{color:var(--mute);font-size:14px}
+.brand{font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+/* header */
+.hdr{border-bottom:1px solid var(--line)}
+.hdr .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;gap:16px}
+.logo{font-family:var(--display);font-weight:var(--dw);font-size:26px;letter-spacing:var(--dls);white-space:nowrap;justify-self:center}
+.nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+.nav a{padding-block:6px;border-bottom:1.5px solid transparent}.nav a.on{border-color:var(--ink)}
+.tools{display:flex;gap:18px;justify-self:end;align-items:center;font-size:15px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px 12px;border-radius:var(--r);min-width:200px;color:var(--mute)}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.menu-btn{display:none}
+@container (max-width:760px){
+  .hdr .wrap{grid-template-columns:auto 1fr auto;height:60px}
+  .nav,.search span{display:none}.search{min-width:0;border:0;padding:0}
+  .menu-btn{display:block}.logo{font-size:22px}
+  .catbar{display:flex!important}
+}
+.catbar{display:none;flex-wrap:wrap;gap:8px 22px;padding:10px var(--gut);border-bottom:1px solid var(--line);font-weight:500;font-size:15px;scrollbar-width:none}
+.catbar a{white-space:nowrap}
+.notice{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;font-weight:500;padding:9px 16px}
+/* product card */
+.card .img{background:var(--card);aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;border-radius:var(--r)}
+.card .img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:var(--blend);padding:8%}
+.card .txt{padding-top:12px;display:grid;gap:2px}
+.card .nm{font-size:16px;font-weight:500;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}
+@container (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.card .nm{font-size:15px}}
+/* footer */
+.ftr{border-top:1px solid var(--line);margin-top:96px;padding-block:48px 28px;font-size:14px}
+.ftr .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.ftr .logo{white-space:normal}
+.ftr h4{font-size:14px;margin-bottom:10px;font-weight:600}.ftr li{list-style:none;padding:3px 0;color:var(--mute)}
+@container (max-width:760px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ftr .wrap>div:first-child{grid-column:1/-1}}
+/* collection */
+.coll-head{padding-block:48px 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.coll-head h1{font-size:clamp(40px,7cqi,84px)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px}
+.filters h4{font-size:14px;font-weight:600;margin:20px 0 8px}.filters label{display:flex;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.filters input{accent-color:var(--act);width:16px;height:16px}
+.sortbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.chips{display:none;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips span{border:1px solid var(--line);padding:8px 14px;border-radius:var(--r);white-space:nowrap;font-size:14px;font-weight:500}
+@container (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.filters{display:none}.chips{display:flex}}
+/* PDP */
+.pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;padding-block:36px}
+.crumbs{font-size:14px;color:var(--mute);padding-top:22px}
+.gal{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;min-width:0}
+.gal .thumbs{display:grid;gap:10px;align-content:start}
+.gal .thumbs img{aspect-ratio:1;object-fit:contain;background:var(--card);border:1px solid var(--line);border-radius:var(--r);mix-blend-mode:var(--blend);padding:6px}
+.gal .thumbs img.on{border-color:var(--ink)}
+.gal .main{background:var(--card);aspect-ratio:1;display:grid;place-items:center;border-radius:var(--r)}
+.gal .main img{width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:var(--blend)}
+.buy h1{font-size:clamp(34px,4.4cqi,54px);margin:8px 0 10px}
+.buy .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-bottom:18px}
+.buy .facts b{font-weight:600}
+.buy .pr{font-size:26px;margin:18px 0 22px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 22px}
+.opt div{border:1.5px solid var(--line);padding:12px 14px;border-radius:var(--r);font-size:14px}
+.opt div.on{border-color:var(--ink)}.opt b{display:block;font-size:15px}
+.assure{display:grid;gap:8px;margin-top:18px;font-size:14px;color:var(--ink)}
+.assure div{display:flex;gap:10px;align-items:flex-start}
+.acc{border-top:1px solid var(--line);margin-top:28px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+";font-weight:400}.acc details[open] summary::after{content:"–"}
+.acc p,.acc dl{padding-bottom:18px;font-size:15px;max-width:62ch}
+.acc dl{display:grid;grid-template-columns:140px 1fr;gap:6px 14px}.acc dt{color:var(--mute)}
+.missing{color:var(--mute);font-style:normal;border-left:2px solid var(--line);padding-left:12px}
+@container (max-width:760px){.pdp{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:14px}.gal{grid-template-columns:minmax(0,1fr)}.gal .thumbs{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));order:2}.sticky-buy:not([hidden]){display:flex!important}}
+.sticky-buy{display:none;position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px var(--gut);gap:12px;align-items:center;justify-content:space-between;z-index:2}
+
+/* =================== DIRECTION A — "The Counter" =================== */
+.dA{--bg:#FAFAF8;--ink:#17161A;--mute:#5E5B62;--line:#DCDAD6;--card:#F0EFEC;--act:#7A1E2C;--on-act:#FFF;--sale:#7A1E2C;--focus:#7A1E2C;--mute-bg:#E4E2DE;
+  --display:"Gloock","Bodoni 72",Didot,Georgia,serif;--dw:400;--dls:-0.01em;--body:"Public Sans","Helvetica Neue",Arial,sans-serif;--r:2px;--gut:clamp(18px,4cqi,56px);--ease:cubic-bezier(.23,1,.32,1);--blend:multiply}
+.dA .arc{position:relative;height:clamp(560px,64cqi,760px);overflow:hidden;border-bottom:1px solid var(--line)}
+.dA .arc .word{position:absolute;inset:auto 0 -0.12em 0;text-align:center;font-family:var(--display);font-size:clamp(90px,19cqi,260px);line-height:.8;color:#ECE9E4;white-space:nowrap;pointer-events:none}
+.dA .arc .ring{position:absolute;left:58%;top:30%;width:0;height:0}
+.dA .arc .bottle{position:absolute;width:clamp(120px,16cqi,210px);aspect-ratio:3/4;translate:-50% -50%;transition:transform 520ms cubic-bezier(.77,0,.175,1),opacity 520ms ease,filter 520ms ease;cursor:pointer;background:none;border:0}
+.dA .arc .bottle img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.dA .arc .bottle:not(.c){filter:saturate(.75);opacity:.7}
+.dA .arc .panel{position:absolute;left:var(--gut);bottom:clamp(26px,5cqi,56px);max-width:420px}
+.dA .arc .panel h1{font-size:clamp(34px,4.6cqi,58px);margin:6px 0 8px}
+.dA .arc .ctrls{position:absolute;right:var(--gut);bottom:clamp(26px,5cqi,56px);display:flex;gap:8px}
+.dA .arc .ctrls button{width:48px;height:48px;border:1.5px solid var(--ink);background:var(--bg);border-radius:var(--r);cursor:pointer;transition:transform 140ms var(--ease)}
+.dA .arc .ctrls button:active{transform:scale(.95)}
+.dA .counters{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:0}
+.dA .counters a{background:var(--bg);padding:clamp(22px,3cqi,40px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;min-height:240px;position:relative;overflow:hidden}
+.dA .counters a:first-child{grid-row:span 2;align-items:end}
+.dA .counters h2{font-size:clamp(36px,5cqi,68px)}
+.dA .counters img{width:clamp(110px,14cqi,220px);mix-blend-mode:multiply;align-self:center}
+.dA .counters a:first-child img{width:clamp(160px,24cqi,330px)}
+.dA .counters .sub{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:15px;color:var(--mute)}
+.dA .sec{padding-top:96px}
+.dA .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:28px}
+.dA .sec-h h2{font-size:clamp(30px,4cqi,46px)}
+.dA .houses{columns:3;column-gap:40px;font-family:var(--display);font-size:clamp(24px,2.6cqi,34px);line-height:1.5}
+.dA .houses a{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);break-inside:avoid}
+.dA .houses small{font-family:var(--body);font-size:14px;color:var(--mute);align-self:center}
+.dA .bagrow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px;align-items:start}
+.dA .bagrow .card:first-child .img{aspect-ratio:1/1}
+.dA .service{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:96px}
+.dA .service div{padding:22px var(--gut);border-right:1px solid var(--line);font-size:15px}.dA .service div:last-child{border:0}
+.dA .service b{display:block;font-family:var(--display);font-weight:400;font-size:22px;margin-bottom:2px}
+@container (max-width:760px){
+  .dA .arc{height:600px}.dA .arc .ring{top:26%;left:50%}.dA .arc .panel{right:var(--gut)}.dA .arc .ctrls{top:16px;bottom:auto}
+  .dA .counters{grid-template-columns:1fr;grid-template-rows:auto}.dA .counters a:first-child{grid-row:auto}.dA .counters a{min-height:180px}
+  .dA .houses{columns:1}.dA .bagrow{grid-template-columns:1fr 1fr}.dA .bagrow .card:first-child{grid-column:span 2}
+  .dA .service{grid-template-columns:1fr}.dA .service div{border-right:0;border-bottom:1px solid var(--line)}.dA .sec{padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){.dA .arc .bottle{transition:opacity 200ms ease}}
+
+/* =================== DIRECTION B — "After Hours" =================== */
+.dB{--bg:#121411;--ink:#EEEAE0;--mute:#A8A497;--line:#2E322C;--card:#1B1E19;--act:#E3A23C;--on-act:#17150F;--sale:#E3A23C;--focus:#E3A23C;--mute-bg:#2A2D27;
+  --display:"Cormorant Garamond","Garamond",Georgia,serif;--dw:600;--dls:-0.015em;--body:"Manrope","Helvetica Neue",Arial,sans-serif;--r:0px;--gut:clamp(18px,4.5cqi,64px);--ease:cubic-bezier(.23,1,.32,1);--blend:normal}
+.dB .card .img{background:radial-gradient(ellipse at 50% 38%,#2C2F28 0%,#1B1E19 62%)}
+.dB .card .img img{filter:drop-shadow(0 18px 24px rgb(0 0 0/.45))}
+.dB .hero{position:relative;min-height:clamp(560px,62cqi,780px);display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;background:radial-gradient(ellipse 55% 60% at 70% 45%,#3A3426 0%,#1A1B16 55%,#121411 80%)}
+.dB .hero .copy{padding:0 var(--gut);position:relative;z-index:1}
+.dB .hero h1{font-size:clamp(56px,9cqi,128px);line-height:.92;margin:10px 0 18px}
+.dB .hero h1 em{font-style:normal;color:var(--act)}
+.dB .hero .lede{max-width:34ch;font-size:17px;color:var(--mute);margin-bottom:28px}
+.dB .hero .shot{height:100%;display:grid;place-items:center}
+.dB .hero .shot img{max-height:88%;max-width:78%;object-fit:contain;filter:drop-shadow(0 40px 50px rgb(0 0 0/.6))}
+.dB .hero .tag{position:absolute;right:var(--gut);bottom:28px;text-align:right;font-size:14px;color:var(--mute)}
+.dB .hero .tag b{display:block;color:var(--ink);font-size:16px}
+.dB .shelf{padding-top:88px}
+.dB .shelf-h{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:baseline;margin-bottom:26px}
+.dB .shelf-h h2{font-size:clamp(44px,6cqi,84px)}
+.dB .shelf-h .rule{height:1px;background:var(--line);align-self:center}
+.dB .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dB .rail .card:nth-child(n+5){display:none}
+.dB .daylight{background:#EEEAE0;color:#17150F;margin-top:96px;padding-block:72px;--ink:#17150F;--mute:#5C584E;--line:#D3CEC2;--card:#E4DFD3;--blend:multiply}
+.dB .daylight .card .img{background:#E4DFD3}.dB .daylight .card .img img{filter:none}
+.dB .daylight .split{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center}
+.dB .daylight h2{font-size:clamp(48px,6.5cqi,92px);color:#17150F}
+.dB .daylight .twin{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dB .quiet{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:88px;border-top:1px solid var(--line);padding-top:28px;font-size:15px;color:var(--mute)}
+.dB .quiet b{display:block;color:var(--ink);font-family:var(--display);font-size:26px;font-weight:600}
+@container (max-width:760px){
+  .dB .hero{grid-template-columns:1fr;min-height:640px;align-content:start;padding-top:28px}.dB .hero .shot{height:300px;order:-1}.dB .hero .tag{position:static;text-align:left;padding:0 var(--gut) 22px}
+  .dB .rail{grid-template-columns:repeat(2,minmax(0,1fr))}.dB .daylight .split{grid-template-columns:1fr}.dB .quiet{grid-template-columns:1fr}
+}
+
+/* =================== DIRECTION C — "Index" =================== */
+.dC{--bg:#FFFFFF;--ink:#0E0E0E;--mute:#5A5A5A;--line:#E1E1E1;--card:#F3F3F1;--act:#0E0E0E;--on-act:#FFF;--sale:#C2410C;--focus:#2453FF;--mute-bg:#E6E6E6;
+  --display:"Archivo","Arial Black",Arial,sans-serif;--dw:800;--dls:-0.02em;--body:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--r:0px;--gut:clamp(16px,3cqi,40px);--ease:cubic-bezier(.23,1,.32,1);--blend:multiply;
+  --c-frag:#C2410C;--c-frag-t:#FBEDE5;--c-bag:#1D4ED8;--c-bag-t:#E8EEFC;--c-skin:#15803D;--c-skin-t:#E7F4EC}
+.dC .site,.dC{font-stretch:112%}
+.dC h1,.dC h2,.dC .logo{font-stretch:125%;text-transform:uppercase}
+.dC .mono,.dC .price,.dC .meta{font-family:var(--mono);font-size:14px}
+.dC .card .img{border:1px solid var(--line)}
+.dC .card .txt{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}.dC .card .brand{grid-column:1;grid-row:1}.dC .card .price{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}.dC .card .nm,.dC .card .meta,.dC .card .was{grid-column:1/-1}.dC .card .was{margin:0}
+.dC .idx{border-bottom:2px solid var(--ink)}
+.dC .idx a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:center;gap:20px;border-top:2px solid var(--ink);padding:18px var(--gut);transition:background-color 160ms ease}
+.dC .idx a:hover{background:var(--t)}
+.dC .idx .n{font-family:var(--mono);font-size:16px}
+.dC .idx h2{font-size:clamp(30px,6.2cqi,100px);line-height:.9;white-space:nowrap}
+.dC .idx .strip{display:flex;gap:8px}.dC .idx .strip img{width:clamp(56px,7cqi,96px);aspect-ratio:3/4;object-fit:contain;background:#fff;border:1px solid var(--line);mix-blend-mode:multiply;padding:4px}
+.dC .idx .k{display:inline-block;width:14px;height:14px;background:var(--c);margin-right:14px;vertical-align:middle}
+.dC .lead{display:grid;grid-template-columns:1fr 2fr;gap:0;border-bottom:1px solid var(--line)}
+.dC .lead p{padding:22px var(--gut);font-size:17px;max-width:40ch;border-right:1px solid var(--line)}
+.dC .lead ul{display:flex;flex-wrap:wrap;gap:0;list-style:none}
+.dC .lead li{padding:22px var(--gut);font-family:var(--mono);font-size:14px;border-right:1px solid var(--line)}
+.dC .table{width:100%;border-collapse:collapse;font-size:15px;margin-top:20px}
+.dC .table th{font-family:var(--mono);font-weight:500;font-size:13px;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px}
+.dC .table td{border-bottom:1px solid var(--line);padding:10px;vertical-align:middle}
+.dC .table td img{width:48px;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
+.dC .table .num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.dC .sec{padding-top:80px}
+.dC .sec-h{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px;gap:14px}
+.dC .sec-h h2{font-size:clamp(30px,4.4cqi,56px)}
+.dC .pdp .buy h1{text-transform:none;font-stretch:112%;font-weight:800}
+.dC .btn{text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+@container (max-width:760px){
+  .dC .idx a{grid-template-columns:44px minmax(0,1fr);padding:14px var(--gut)}.dC .idx .strip{grid-column:1/-1}
+  .dC .lead{grid-template-columns:1fr}.dC .lead p{border-right:0;border-bottom:1px solid var(--line)}
+  .dC .hide-m{display:none}
+  .dC .hdr .logo{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="chrome" role="toolbar" aria-label="Concept controls">
+  <span><b>Casa Profumo</b> · Stage 2 concepts</span>
+  <div class="seg" id="dir" aria-label="Direction"></div>
+  <div class="seg" id="view" aria-label="Page"></div>
+  <div class="seg" id="dev" aria-label="Device"></div>
+</div>
+<div class="stage"><div id="frame" class="frame"></div><aside class="notes" id="notes"></aside></div>
+<p class="disclaimer">Mockup only. Product names, photos and prices are sample data from ntgfragrance.com, and prices will change before launch. The Casa Profumo name is set in type until your new logo arrives. Skincare shows "Price coming soon" because the products have no price yet. Where a detail is missing, the panel says so and is hidden in the real store. Nothing is invented.</p>
+<script>
+const DATA={"frag": [{"t": "Parfums de Marly Layton Exclusif Eau de Parfum for Men – 4.2 oz (125 ml)", "price": "65.99", "cmp": "90.99", "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/ChatGPTImageSep22_2026_07_49_15PM.jpg?width=900"], "desc": "Parfums de Marly Layton Exclusif Eau de Parfum is a sophisticated and captivating fragrance for men, designed for those who appreciate a rich and elegant scent profile. This luxurious fragrance combines warm, woody, spicy, and subtly sweet notes to create a distinctive aroma suitable for evening wear and special occasions. With its deep and refined character, Layton Exclusif makes a memorable addition to any fragrance collection. The elegant presentation also makes it an excellent choice for gifting."}, {"t": "CHANEL Coco Mademoiselle Eau de Parfum for Women 3.4 oz", "price": "60.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/b7b972dc-fab1-4743-b8ba-d26a3416cd3c.jpg?width=900"], "desc": "CHANEL Coco Mademoiselle Eau de Parfum 3.4 oz is an elegant and timeless fragrance for women. Known for its sophisticated and captivating character, this iconic CHANEL scent is perfect for everyday wear, evenings, and special occasions. With its refined fragrance profile and luxurious presentation, Coco Mademoiselle makes a beautiful addition to any perfume collection and an excellent gift choice for fragrance lovers. Product Details: Brand: CHANEL Fragrance: Coco Mademoiselle Type: Eau de Parfum Size: 3.4 oz Gender: Women Perfect For: Everyday Wear, Evening & Special Occasions Style: Elegant, Sophisticated & Luxurious CHANEL Coco Mademoiselle Eau de Parfum 3.4 oz is an elegant and timeless "}, {"t": "Creed Aventus Eau de Parfum 4.0 oz / 120ml for Men – Brand New", "price": "58.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/569b6fd7-20df-4a03-90e8-9a6034358b94.jpg?width=900"], "desc": "Experience the legendary character of Creed Aventus , a sophisticated fragrance celebrated for its luxurious and distinctive scent profile. Designed for the modern man, Aventus is a versatile choice for everyday wear, business occasions, evenings, and special events. This 4.0 oz / 120ml Eau de Parfum is brand new and never used , making it an excellent addition to a premium fragrance collection or a thoughtful gift. Product Details: Brand: Creed Fragrance: Aventus Size: 4.0 oz / 120ml Concentration: Eau de Parfum Gender: Men Condition: Brand New, Never Used Ideal For: Everyday Wear, Special Occasions & Gifting"}, {"t": "Dior Sauvage Parfum for Men 3.4 oz / 100 ml Spray – New in Box", "price": "53.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/ChatGPTImageSep25_2026_10_05_09AM.jpg?width=900"], "desc": "Dior Sauvage Parfum for Men 3.4 oz / 100 ml Spray – New in Box Discover the bold and refined character of Dior Sauvage Parfum , a sophisticated men's fragrance with a rich, smooth, and modern scent profile. Designed for the confident man, this parfum combines fresh citrus accents with warm, creamy, and woody notes for an elegant fragrance experience."}, {"t": "Tom Ford Lost Cherry Eau de Parfum Spray 3.4 oz / 100 ml – Unisex Fragrance", "price": "53.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/ChatGPTImageSep25_2026_11_29_59AM.jpg?width=900"], "desc": "Tom Ford Lost Cherry Eau de Parfum Spray 3.4 oz / 100 ml – Unisex Fragrance Discover the luxurious and distinctive character of Tom Ford Lost Cherry Eau de Parfum , a captivating fragrance with a rich, sweet, and sophisticated profile. Designed for both men and women, this elegant scent combines fruity, warm, and sensual nuances for a memorable fragrance experience."}, {"t": "Gucci Bloom by Gucci 3.3 oz / 100ml Eau de Parfum Spray for Women", "price": "56.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/cfb8bd30-49a1-4fce-be55-b50e56c5a70b.jpg?width=900"], "desc": "Gucci Bloom Eau de Parfum is a sophisticated and feminine fragrance designed for women who love elegant floral scents. This luxurious fragrance offers a beautiful floral character that makes it suitable for everyday wear as well as special occasions. Product Details: Brand: Gucci Fragrance: Gucci Bloom Fragrance Type: Eau de Parfum (EDP) Size: 3.3 oz / 100ml Gender: Women Bottle Type: Spray Ideal for: Everyday wear, evenings, special occasions, and gifting A timeless addition to any fragrance collection, Gucci Bloom brings an elegant floral touch to your everyday style."}, {"t": "CHANEL N°5 Eau de Parfum for Women 3.4 oz / 100ml – Classic Floral Fragrance", "price": "58.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/5cb3b152-9dc1-40dc-8718-d236880935fd.jpg?width=900"], "desc": "CHANEL N°5 Eau de Parfum for Women is an iconic and timeless fragrance known for its elegant floral character and sophisticated appeal. The 3.4 oz (100ml) size is ideal for everyday wear, special occasions, or as a luxurious gift. Product Details: Brand: CHANEL Fragrance: N°5 Eau de Parfum Gender: Women Size: 3.4 oz / 100ml Fragrance Type: Eau de Parfum Style: Elegant, Classic & Sophisticated"}, {"t": "Parfums de Marly Delina Eau de Parfum 75 ml (2.5 oz) – Women's Luxury Fragrance", "price": "61.99", "cmp": "81.99", "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/ChatGPTImageSep22_2026_08_21_37PM.jpg?width=900"], "desc": "Delina by Parfums de Marly , an elegant and sophisticated Eau de Parfum created for women. Known for its refined floral character, Delina combines luminous fruity facets with delicate florals and a soft, sensual base for a beautifully distinctive fragrance experience. Presented in a signature 75 ml (2.5 oz) Eau de Parfum spray , Delina is a versatile choice for everyday wear, romantic occasions, evenings, and special moments."}, {"t": "CHANEL BLEU DE CHANEL Eau de Toilette 100ml / 3.4 oz Men’s Perfume Spray", "price": "60.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/a739ba55-7bdc-45d9-bbd8-bb80bba604e7.jpg?width=900"], "desc": "CHANEL BLEU DE CHANEL Eau de Toilette – 100ml / 3.4 oz Experience the sophisticated and timeless character of BLEU DE CHANEL, an elegant men’s fragrance from CHANEL. Its refined aromatic and woody character makes it a versatile choice for everyday wear, evenings and special occasions. Product Details: Brand: CHANEL Fragrance: BLEU DE CHANEL Size: 100ml / 3.4 oz Type: Eau de Toilette (EDT) Form: Spray Gender: Men Condition: New Perfect For: Daily wear Evening occasions Special events Gifting Fragrance collections A sophisticated CHANEL fragrance designed for the modern man, presented in an iconic and elegant bottle."}, {"t": "Parfums de Marly Valaya Eau de Parfum 75 ml (2.5 oz) – Women's Fragrance – Sealed New", "price": "59.99", "cmp": "79.99", "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/ChatGPTImageSep22_2026_08_27_17PM.jpg?width=900"], "desc": "Valaya by Parfums de Marly , an elegant Eau de Parfum created for women. This refined fragrance combines fresh, floral, fruity, and soft musky nuances to create a sophisticated and graceful scent with a modern character. Presented in a beautiful 75 ml (2.5 oz) Eau de Parfum spray bottle , Valaya is an excellent choice for everyday wear, special occasions, and fragrance collectors who appreciate luxurious compositions."}, {"t": "Parfums de Marly Greenley Eau de Parfum 125 ml (4.2 oz) – Men's Luxury Fragrance", "price": "57.99", "cmp": "78.99", "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/ChatGPTImageSep22_2026_08_31_32PM.jpg?width=900"], "desc": "Greenley by Parfums de Marly , a fresh and sophisticated Eau de Parfum created for men. Its vibrant character combines crisp fruity nuances with aromatic, woody, and musky facets, creating a clean and refined fragrance with a modern feel. Presented in a signature 125 ml (4.2 oz) Eau de Parfum spray , Greenley is a versatile choice for everyday wear, daytime occasions, and those who appreciate fresh luxury fragrances."}, {"t": "Emporio Armani Stronger With You Eau De Toilette Spray, Cologne for Men, 3.4 Oz", "price": "54.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/c4ad4f2a-e869-435a-8ee2-7501ed83f531.jpg?width=900"], "desc": "Discover the warm and captivating scent of Emporio Armani Stronger With You . This men's Eau de Toilette combines aromatic freshness with warm and sweet accords to create a distinctive fragrance that is perfect for everyday wear, evenings, and special occasions. Its modern and confident character makes it a great addition to any men's fragrance collection. Product Details: Brand: Giorgio Armani Fragrance: Stronger With You Gender: Men Size: 3.4 oz Type: Eau de Toilette Spray Fragrance Style: Warm, Sweet & Aromatic"}], "bag": [{"t": "Coach Teri Shoulder Bag in Signature Canvas CAL51 – Powder Pink", "price": "90.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-teri-pink-bde7b89f.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-teri-pink-fe30168c.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-teri-pink-95950722.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-teri-pink-f0d111ef.webp?width=900"], "desc": "Add a soft pop of pink to your everyday look with the Coach Teri Shoulder Bag in Signature Canvas. Its signature pattern and powder pink finish make it easy to pair with casual days and evening plans. Brand: Coach Style: Teri Shoulder Bag Style number: CAL51 Material: Signature canvas Color: Powder Pink Condition: New with tags (NWT) Free shipping."}, {"t": "Coach x Peanuts Teri Shoulder & Crossbody Bag CBJ76 – Snoopy, New With Tags", "price": "125.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/s-l1600_e194c97d-1962-4f92-871f-755e7ed76e21.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/s-l1600_cfaead91-e22a-4b0e-828c-f6a11e9bc001.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/il_1588xN.8776124449_naez_bf3ab69a-11c7-4212-97d0-6b65fe345254.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/il_1588xN.8776124451_g6au_162cf520-0aa3-4167-ab27-4725821547d0.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/il_1588xN.8773187319_ktvz_1f7cf3a2-3822-4d45-9af2-091aa87b88fa.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/il_1588xN.8776124465_djyt_f208cd7f-d65d-4bf5-91bc-dde97ca62338.webp?width=900"], "desc": "Bring a playful touch to your everyday look with the Coach x Peanuts Teri bag, featuring Snoopy and Woodstock on a white exterior with gold-tone hardware. Carry it on your shoulder or wear it crossbody for hands-free days. Brand: Coach Collection: Peanuts Style: Teri shoulder and crossbody bag Model: CBJ76 Condition: New with tags (NWT) Snoopy and Woodstock design Zip-top closure Short shoulder strap and detachable long strap Fast shipping."}, {"t": "COACH Women's Teri Shoulder Bag in Signature Canvas – White/Chalk, NWT with Dust Bag", "price": "290.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-teri-chalk-front-d73317ea.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-teri-chalk-side-5e180b4c.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-teri-chalk-back-0bb2be27.webp?width=900"], "desc": "Complete your everyday look with the COACH Teri Shoulder Bag in White/Chalk Signature Canvas. Its light neutral palette and curved silhouette pair easily with casual outfits or a dressed-up evening look. Brand: COACH Style: Women's Teri Shoulder Bag Material: Signature canvas Color: White/Chalk Condition: New with tags (NWT) Zip-top closure Dust bag included"}, {"t": "COACH CB290 Cherry Pink Canvas & Leather 2-Way Shoulder Bag", "price": "160.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cb290-cherry-142a8d19.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cb290-cherry-36f25b50.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cb290-cherry-d8a5577c.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cb290-cherry-cf13043e.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cb290-cherry-8fbe678d.webp?width=900"], "desc": "Add a playful touch to your everyday look with the COACH CB290 in cherry pink. This canvas and leather bag offers two-way styling as a shoulder bag or handbag. Brand: COACH Style: CB290 Color: Cherry Pink Materials: Canvas and leather Condition: New with tags, mint condition Outlet item"}, {"t": "COACH Mini Wallet on a Chain in Signature Leather – 1941 Red", "price": "60.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-mini-red-chain-20261126.jpg?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-mini-red-front-20261126.jpg?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-mini-red-back-20261126.jpg?width=900"], "desc": "Add a rich pop of 1941 Red to your everyday style with the COACH Mini Wallet on a Chain. This compact design pairs signature leather with a chain for a distinctive finishing touch, whether you're heading out for coffee or dressing up for the evening. Brand: COACH Style: Mini Wallet on a Chain Material: Signature leather Color: 1941 Red"}, {"t": "NWT Coach Long Zip Around Wallet In Signature Canvas CW778 Powder Pink", "price": "75.99", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cw778-pink-01.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cw778-pink-02.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cw778-pink-03.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cw778-pink-04.webp?width=900", "https://cdn.shopify.com/s/files/1/0835/1167/3059/files/coach-cw778-pink-05.webp?width=900"], "desc": "Keep your everyday essentials beautifully organized with the Coach Long Zip Around Wallet in Powder Pink. Signature canvas and gold-tone hardware bring a polished touch, while the coordinating wrist strap makes it easy to carry from a daytime outing to an evening on the go. The zip-around design opens to multiple card slots, divided compartments for bills, and a central zip pocket for coins and smaller essentials. Product details Brand: Coach Style: CW778 Color: Powder Pink Material: Signature canvas Condition: New with tags (NWT) Zip-around closure Gold-tone hardware and Coach logo detail Detachable wrist strap Interior card slots, bill compartments, and zip coin pocket"}], "skin": [{"t": "CeraVe Moisturizing Cream", "price": "0.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/skincare-eda356ea-7587-47e8-a73b-75d541c7834a.png?width=900"], "desc": "CeraVe Moisturizing Cream. Out of stock. Currently unavailable for purchase."}, {"t": "La Mer Crème de la Mer", "price": "0.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/skincare-7666df7d-a0dc-4079-a456-dc8c1debe026.png?width=900"], "desc": "La Mer Crème de la Mer. Out of stock. Currently unavailable for purchase."}, {"t": "Drunk Elephant Lala Retro Whipped Cream", "price": "0.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/skincare-e7b067e6-e151-424b-9527-5ecd7a47bb81.png?width=900"], "desc": "Drunk Elephant Lala Retro Whipped Cream. Out of stock. Currently unavailable for purchase."}, {"t": "Rhode Barrier Restore Cream", "price": "0.00", "cmp": null, "img": ["https://cdn.shopify.com/s/files/1/0835/1167/3059/files/skincare-76cd89db-3309-44f6-b433-3592112dd6a3.png?width=900"], "desc": "Rhode Barrier Restore Cream. Out of stock. Currently unavailable for purchase."}]};
+const F=[["Parfums de Marly","Layton Exclusif","Eau de Parfum","125 ml / 4.2 oz","Men"],["Chanel","Coco Mademoiselle","Eau de Parfum","3.4 oz","Women"],["Creed","Aventus","Eau de Parfum","120 ml / 4.0 oz","Men"],["Dior","Sauvage","Parfum","100 ml / 3.4 oz","Men"],["Tom Ford","Lost Cherry","Eau de Parfum","100 ml / 3.4 oz","Unisex"],["Gucci","Bloom","Eau de Parfum","100 ml / 3.3 oz","Women"],["Chanel","N°5","Eau de Parfum","100 ml / 3.4 oz","Women"],["Parfums de Marly","Delina","Eau de Parfum","75 ml / 2.5 oz","Women"],["Chanel","Bleu de Chanel","Eau de Toilette","100 ml / 3.4 oz","Men"],["Parfums de Marly","Valaya","Eau de Parfum","75 ml / 2.5 oz","Women"],["Parfums de Marly","Greenley","Eau de Parfum","125 ml / 4.2 oz","Men"],["Emporio Armani","Stronger With You","Eau de Toilette","3.4 oz","Men"]];
+const B=[["Coach","Teri Shoulder Bag","Signature canvas · Powder Pink · CAL51"],["Coach x Peanuts","Teri Shoulder & Crossbody Bag","Snoopy · CBJ76"],["Coach","Teri Shoulder Bag","Signature canvas · White/Chalk"],["Coach","CB290 2-Way Shoulder Bag","Cherry Pink · canvas & leather"],["Coach","Mini Wallet on a Chain","Signature leather · 1941 Red"],["Coach","Long Zip Around Wallet","Signature canvas · Powder Pink · CW778"]];
+const S=[["CeraVe","Moisturizing Cream"],["La Mer","Crème de la Mer"],["Drunk Elephant","Lala Retro Whipped Cream"],["Rhode","Barrier Restore Cream"]];
+const frag=DATA.frag.map((d,i)=>({...d,brand:F[i][0],name:F[i][1],conc:F[i][2],size:F[i][3],g:F[i][4],line:F[i][2]+' · '+F[i][3]}));
+const bags=DATA.bag.map((d,i)=>({...d,brand:B[i][0],name:B[i][1],line:B[i][2]}));
+const skin=DATA.skin.map((d,i)=>({...d,brand:S[i][0],name:S[i][1],line:'Size not provided'}));
+const HOUSES=[["Azzaro",2],["Burberry",2],["Chanel",16],["Creed",8],["Dior",4],["Emporio Armani",3],["Giorgio Armani",4],["Gucci",10],["Jean Paul Gaultier",5],["Mugler",1],["Parfums de Marly",8],["Tom Ford",2],["Valentino",3],["Versace",5],["Viktor & Rolf",2]];
+const $=s=>document.querySelector(s);
+const money=v=>'$'+Number(v).toFixed(2);
+const I={search:'<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',bag:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',menu:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',user:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',l:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',truck:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',ret:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></svg>'};
+const priceHTML=p=>+p.price===0?'<span class="price">Price coming soon</span>':`<span class="price">${money(p.price)}</span>${p.cmp?`<span class="was">${money(p.cmp)}</span>`:''}`;
+const card=(p,extra='')=>`<a class="card" href="#"><div class="img"><img loading="lazy" src="${p.img[0]}" alt="${p.brand} ${p.name}"></div><div class="txt"><span class="brand">${p.brand}</span><span class="nm">${p.name}</span><span class="meta">${p.line}</span>${priceHTML(p)}${extra}</div></a>`;
+const header=(on)=>`<div class="notice">Returns within 15 days of delivery · Estimated delivery 3–5 days after dispatch</div><header class="hdr"><div class="wrap"><nav class="nav" aria-label="Main">${['Fragrance','Bags','Skincare','Brands'].map(n=>`<a href="#" class="${n===on?'on':''}">${n}</a>`).join('')}</nav><button class="menu-btn" aria-label="Menu" style="background:none;border:0;color:inherit">${I.menu}</button><a class="logo" href="#">Casa Profumo</a><div class="tools"><span class="search">${I.search}<span>Search brands, products</span></span>${I.user}${I.bag}</div></div></header><nav class="catbar" aria-label="Categories"><a href="#">Fragrance</a><a href="#">Bags</a><a href="#">Skincare</a><a href="#">Brands</a><a href="#">Shop all</a></nav>`;
+const footer=()=>`<footer class="ftr"><div class="wrap"><div><div class="logo" style="justify-self:start">Casa Profumo</div><p class="meta" style="margin-top:10px">1120 Bedford Avenue, Brooklyn, NY 11210<br>contact@casaprofumo.com</p></div><div><h4>Shop</h4><ul><li>Fragrance</li><li>Bags</li><li>Skincare</li><li>Brands</li></ul></div><div><h4>Help</h4><ul><li>Shipping</li><li>Returns &amp; refunds</li><li>Contact</li><li>FAQ</li></ul></div><div><h4>Legal</h4><ul><li>Terms of service</li><li>Privacy policy</li><li>Your privacy choices</li></ul></div></div></footer>`;
+
+/* ---------- Homepages: a different structure per direction ---------- */
+function homeA(){
+  const arc=[frag[0],frag[1],frag[2],frag[3],frag[4],frag[5],frag[7]];
+  return header()+`<section class="arc" aria-label="Featured fragrances"><div class="word" aria-hidden="true">Profumo</div><div class="ring" id="ring">${arc.map((p,i)=>`<button class="bottle" data-i="${i}" aria-label="${p.brand} ${p.name}"><img src="${p.img[0]}" alt=""></button>`).join('')}</div>
+  <div class="panel" id="arcPanel"></div><div class="ctrls"><button id="prev" aria-label="Previous fragrance">${I.l}</button><button id="next" aria-label="Next fragrance">${I.r}</button></div></section>
+  <section class="counters"><a href="#"><div><h2>Fragrance</h2><div class="sub"><span>Women</span><span>Men</span><span>Unisex</span><span>By house</span></div></div><img src="${frag[6].img[0]}" alt=""></a><a href="#"><div><h2>Bags</h2><div class="sub"><span>Shoulder bags</span><span>Wallets</span></div></div><img src="${bags[0].img[0]}" alt=""></a><a href="#"><div><h2>Skincare</h2><div class="sub"><span>Moisturisers</span><span>Serums</span></div></div><img src="${skin[1].img[0]}" alt=""></a></section>
+  <div class="wrap sec"><div class="sec-h"><h2>Shop by house</h2><a href="#" class="meta">All brands</a></div><div class="houses">${HOUSES.map(([h])=>`<a href="#">${h}<small>→</small></a>`).join('')}</div></div>
+  <div class="wrap sec"><div class="sec-h"><h2>Coach bags</h2><a href="#" class="meta">All bags</a></div><div class="bagrow">${card(bags[1])}${card(bags[0])}${card(bags[3])}</div></div>
+  <div class="wrap sec"><div class="sec-h"><h2>Reduced Parfums de Marly</h2><a href="#" class="meta">Shop the reductions</a></div><div class="grid">${[frag[0],frag[7],frag[9],frag[10]].map(p=>card(p)).join('')}</div></div>
+  <div class="service"><div><b>Returns in 15 days</b>Unopened, in the original box.</div><div><b>Delivered in 3–5 days</b>After dispatch, by USPS, FedEx or UPS.</div><div><b>Questions?</b>contact@casaprofumo.com</div></div>`+footer();
+}
+function homeB(){
+  const h=frag[2];
+  return header()+`<section class="hero"><div class="copy"><span class="brand" style="color:var(--mute)">${h.brand}</span><h1>${h.name}<br><em>${h.conc}</em></h1><p class="lede">${h.size}. One of the designer fragrances at Casa Profumo, with handbags and skincare alongside.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#">Add to bag · ${money(h.price)}</a><a class="btn ghost" href="#">All fragrance</a></div></div><div class="shot"><img src="${h.img[0]}" alt="${h.brand} ${h.name}"></div><div class="tag"><b>${h.brand} ${h.name}</b>${h.line}</div></section>
+  <div class="wrap shelf"><div class="shelf-h"><h2>For evening</h2><span class="rule"></span><a class="meta" href="#">See all</a></div><div class="rail">${[frag[4],frag[3],frag[0],frag[8],frag[10]].map(p=>card(p)).join('')}</div></div>
+  <div class="wrap shelf"><div class="shelf-h"><h2>Florals</h2><span class="rule"></span><a class="meta" href="#">See all</a></div><div class="rail">${[frag[1],frag[6],frag[7],frag[9],frag[5]].map(p=>card(p)).join('')}</div></div>
+  <section class="daylight"><div class="wrap split"><div><span class="brand">Coach</span><h2>The Teri, in daylight.</h2><p style="margin:14px 0 24px;max-width:36ch">Shoulder bags and wallets, photographed as they are.</p><a class="btn" href="#" style="--act:#17150F;--on-act:#EEEAE0">Shop bags</a></div><div class="twin">${card(bags[0])}${card(bags[2])}</div></div></section>
+  <div class="wrap shelf"><div class="shelf-h"><h2>Skincare</h2><span class="rule"></span><a class="meta" href="#">See all</a></div><div class="rail">${skin.map(p=>card(p)).join('')}</div></div>
+  <div class="wrap quiet"><div><b>15-day returns</b>Unopened, in the original box.</div><div><b>3–5 days</b>Estimated delivery after dispatch.</div><div><b>Brooklyn, NY</b>contact@casaprofumo.com</div></div>`+footer();
+}
+function homeC(){
+  const row=(n,name,c,t,items)=>`<a href="#" style="--c:${c};--t:${t}"><span class="n">${n}</span><h2><span class="k"></span>${name}</h2><span class="strip">${items.map(p=>`<img src="${p.img[0]}" alt="">`).join('')}</span></a>`;
+  const rows=[...frag.slice(0,6),...bags.slice(0,3)];
+  return header()+`<section class="idx" aria-label="Departments">${row('01','Fragrance','var(--c-frag)','var(--c-frag-t)',[frag[1],frag[2],frag[4]])}${row('02','Bags','var(--c-bag)','var(--c-bag-t)',[bags[0],bags[1],bags[4]])}${row('03','Skincare','var(--c-skin)','var(--c-skin-t)',[skin[0],skin[1],skin[3]])}</section>
+  <div class="lead"><p>Designer fragrance, Coach bags and skincare. Every product listed with its brand, size and price.</p><ul><li>15-day returns</li><li>3–5 day delivery after dispatch</li><li>Ships from Brooklyn, NY</li></ul></div>
+  <div class="wrap sec"><div class="sec-h"><h2>Price reductions</h2><span class="mono meta">Was / now</span></div><table class="table"><thead><tr><th></th><th>Product</th><th class="hide-m">Size</th><th class="num">Was</th><th class="num">Now</th></tr></thead><tbody>${[frag[0],frag[7],frag[9],frag[10]].map(p=>`<tr><td><img src="${p.img[0]}" alt=""></td><td><span class="brand">${p.brand}</span><br>${p.name}</td><td class="hide-m mono">${p.size}</td><td class="num" style="color:var(--mute);text-decoration:line-through">${money(p.cmp)}</td><td class="num" style="color:var(--sale);font-weight:500">${money(p.price)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="wrap sec"><div class="sec-h"><h2>New in</h2><span class="mono meta">${rows.length} items</span></div><div class="grid">${rows.map(p=>card(p)).join('')}</div></div>`+footer();
+}
+/* ---------- Collection ---------- */
+function collection(dir){
+  const items=[...frag];
+  const f=(t,o)=>`<h4>${t}</h4>${o.map(x=>`<label><input type="checkbox"> ${x}</label>`).join('')}`;
+  return header('Fragrance')+`<div class="wrap"><div class="coll-head"><h1>Fragrance</h1><p class="meta">Designer eau de parfum and eau de toilette for women and men.</p></div>
+  <div class="layout"><aside class="filters" aria-label="Filters">${f('Brand',['Chanel','Creed','Dior','Gucci','Parfums de Marly','Tom Ford','More…'])}${f('For',['Women','Men','Unisex'])}${f('Concentration',['Eau de Parfum','Eau de Toilette','Parfum'])}${f('Size',['75 ml','90–100 ml','120–125 ml'])}${f('Availability',['In stock'])}</aside>
+  <div><div class="chips"><span>Filter</span><span>Brand</span><span>For</span><span>Concentration</span><span>Size</span><span>Sort</span></div><div class="sortbar"><span class="meta">${items.length} of 72 shown in this mockup</span><span>Sort: Featured ▾</span></div><div class="grid" style="--cols:3">${items.map(p=>card(p)).join('')}</div></div></div></div>`+footer();
+}
+/* ---------- Product pages (category-specific) ---------- */
+function pdp(kind){
+  const p=kind==='frag'?frag[0]:kind==='bag'?bags[1]:skin[1];
+  const thumbs=p.img.map((s,i)=>`<img src="${s}" alt="" class="${i?'':'on'}">`).join('');
+  const crumbs={frag:'Fragrance',bag:'Bags',skin:'Skincare'}[kind];
+  const assure=`<div class="assure"><div>${I.truck}<span>Estimated delivery 3–5 days after dispatch. USPS, FedEx or UPS.</span></div><div>${I.ret}<span>Returns within 15 days of delivery, unopened and in the original box.</span></div></div>`;
+  let facts='',opts='',acc='';
+  if(kind==='frag'){
+    facts=`<div class="facts"><span><b>${p.conc}</b></span><span>${p.size}</span><span>For ${p.g.toLowerCase()}</span></div>`;
+    opts=`<div class="meta">Size</div><div class="opt"><div class="on"><b>${p.size.split(' / ')[0]}</b>${money(p.price)}</div></div>`;
+    acc=`<details open><summary>About this fragrance</summary><p>${p.desc}</p></details><details><summary>Scent notes</summary><p class="missing">Shown only when the notes are verified. This listing doesn't include them, so the section is hidden in the store.</p></details><details><summary>Shipping &amp; returns</summary><p>Quoted from the approved shipping and refund policies.</p></details>`;
+  } else if(kind==='bag'){
+    facts=`<div class="facts"><span>${p.line}</span></div>`;
+    opts='';
+    acc=`<details open><summary>Description</summary><p>${p.desc}</p></details><details open><summary>Specifications</summary><dl><dt>Style code</dt><dd>CBJ76</dd><dt>Colour</dt><dd>Snoopy print</dd><dt>Dimensions</dt><dd class="missing">Not verified, so the row is hidden in the store</dd><dt>Material</dt><dd class="missing">Not verified, so the row is hidden in the store</dd></dl></details><details><summary>Shipping &amp; returns</summary><p>Quoted from the approved shipping and refund policies.</p></details>`;
+  } else {
+    facts=`<div class="facts"><span class="meta">Size not provided</span></div>`;
+    acc=`<details open><summary>Description</summary><p>${p.desc.replace(/Out of stock.*$/,'')}</p></details><details><summary>Ingredients</summary><p class="missing">Not provided yet, so hidden in the store until verified.</p></details><details><summary>How to use</summary><p class="missing">Not provided yet, so hidden in the store until verified.</p></details><details><summary>Warnings</summary><p class="missing">Not provided yet, so hidden in the store until verified.</p></details>`;
+  }
+  const zero=+p.price===0;
+  return header(crumbs)+`<div class="wrap"><p class="crumbs">${crumbs} / ${p.brand} / ${p.name}</p><div class="pdp"><div class="gal"><div class="thumbs">${thumbs}</div><div class="main"><img src="${p.img[0]}" alt="${p.brand} ${p.name}"></div></div>
+  <div class="buy"><span class="brand">${p.brand}</span><h1>${p.name}</h1>${facts}${opts}<div class="pr">${priceHTML(p)}${p.cmp?`<span class="save">Save ${money(p.cmp-p.price)}</span>`:''}</div><button class="btn block" ${zero?'disabled':''}>${zero?'Not yet available':'Add to bag · '+money(p.price)}</button>${assure}<div class="acc">${acc}</div></div></div></div>
+  <div class="sticky-buy" ${zero?'hidden':''}><span>${priceHTML(p)}</span><button class="btn" ${zero?'disabled':''}>${zero?'Not yet available':'Add to bag'}</button></div>`+footer();
+}
+/* ---------- Notes per direction ---------- */
+const NOTES={
+ A:{name:'A · The Counter',rec:true,sum:'A well-lit department-store counter. Paper-white ground, near-black ink and one oxblood accent used only for actions and real reductions. Products sit on one shared neutral surface at one scale, so a $54 bottle and a $290 bag belong to the same shop.',
+   sw:[['#FAFAF8','Surface'],['#17161A','Ink'],['#F0EFEC','Product ground'],['#7A1E2C','Action / sale'],['#5E5B62','Secondary text']],
+   type:'Gloock (high-contrast display serif) for headings and house names. Public Sans for everything else.',
+   home:'Signature section: the Agrumea lesson used once. Real bottles on an arc, one in focus with its name, size, price and Add button; the arrows rotate the arc. Then three category "counters" in an asymmetric split, a house index (people shop designer fragrance by brand), Coach bags, real Parfums de Marly reductions, three service facts.',
+   why:'The most commercially practical of the three. It shows the photos you have at their best, works for all three categories, and keeps the one expressive moment where it pays off.'},
+ B:{name:'B · After Hours',sum:'Evening and cinematic. Deep olive-black, warm ivory text and saffron for actions. Fragrance is spot-lit; bags switch to a light "daylight" band, so the two categories feel distinct but related.',
+   sw:[['#121411','Surface'],['#EEEAE0','Text'],['#1B1E19','Product ground'],['#E3A23C','Action / sale'],['#A8A497','Secondary text']],
+   type:'Cormorant Garamond (semibold, large sizes only) for headings. Manrope for text.',
+   home:'One fragrance as the whole hero, then "shelves" by mood (Evening, Florals), a light daylight band for Coach, a skincare shelf and quiet service facts.',
+   why:'The most atmospheric. The risk: NTG photos have white backgrounds, which look boxy on a dark page until there are cut-out photos. Also least like a practical multi-category shop.'},
+ C:{name:'C · Index',sum:'A precise catalogue. White, black and one colour key per department: vermilion for fragrance, blue for bags, green for skincare. Wide uppercase headings, monospace for sizes and prices (with slashed zeros).',
+   sw:[['#FFFFFF','Surface'],['#0E0E0E','Ink / action'],['#C2410C','Fragrance key / sale'],['#1D4ED8','Bags key'],['#15803D','Skincare key']],
+   type:'Archivo (wide, extra-bold) for headings. Archivo for text. IBM Plex Mono for sizes, prices and counts.',
+   home:'The homepage is the department index: three huge rows, each with its colour key and a strip of real products. Then a was/now table for real reductions and a dense "New in" grid.',
+   why:'The fastest to shop and the easiest to grow to hundreds of products. The risk: it reads more "smart retailer" than "luxury", and uppercase wide type is a strong taste call.'}
+};
+function notes(d){const n=NOTES[d];return `${n.rec?'<span class="rec">Recommended</span>':''}<h2>${n.name}</h2><p>${n.sum}</p><h3>Palette</h3><div class="sw">${n.sw.map(([c,l])=>`<span><i style="background:${c}"></i>${l}<br>${c}</span>`).join('')}</div><h3>Type</h3><p>${n.type}</p><h3>Homepage structure</h3><p>${n.home}</p><h3>Trade-off</h3><p>${n.why}</p><h3>Shared rules (all three)</h3><ul><li>Product pages follow Halvard's order: gallery → name → facts → price → one full-width Add → delivery and returns facts → details.</li><li>Fragrance, bags and skincare each have their own information panel. A panel with unverified details is hidden, never filled in.</li><li>No countdowns, fake stock warnings, reviews or badges. "Was" prices only where real.</li><li>Motion: the arc rotation and button press only, both under 0.6 s and switched off with "reduce motion".</li><li>Your 17 polish rules applied: focus rings kept, no wrapping buttons, slashed zeros in figures, no thin small text, no sideways scrolling anywhere.</li></ul>`;}
+/* ---------- Controls ---------- */
+const st={dir:'A',view:'home',dev:'desktop'};
+const segs={dir:[['A','A · Counter'],['B','B · After Hours'],['C','C · Index']],view:[['home','Home'],['coll','Collection'],['frag','Fragrance page'],['bag','Bag page'],['skin','Skincare page']],dev:[['desktop','Desktop'],['mobile','Phone']]};
+for(const k in segs){$('#'+k).innerHTML=segs[k].map(([v,l])=>`<button data-k="${k}" data-v="${v}">${l}</button>`).join('')}
+document.querySelector('.chrome').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.v;render()});
+function render(){
+  document.querySelectorAll('.chrome button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+  const fr=$('#frame');fr.className='frame '+st.dev;
+  const v=st.view;let html;
+  if(v==='home')html={A:homeA,B:homeB,C:homeC}[st.dir]();else if(v==='coll')html=collection(st.dir);else html=pdp(v);
+  fr.innerHTML=`<div class="site d${st.dir}">${html}</div>`;
+  $('#notes').innerHTML=notes(st.dir);
+  if(st.dir==='A'&&v==='home')arc();
+}
+function arc(){
+  const ring=$('#ring');if(!ring)return;const bs=[...ring.children];const items=[frag[0],frag[1],frag[2],frag[3],frag[4],frag[5],frag[7]];let c=0;
+  const place=()=>{const w=ring.closest('.site').clientWidth;const R=Math.min(w*0.34,430);const n=bs.length;
+    bs.forEach((b,i)=>{let k=((i-c)%n+n)%n;if(k>n/2)k-=n;const a=k*0.42;const x=Math.sin(a)*R,y=(1-Math.cos(a))*R*0.42;const s=k===0?1.25:Math.max(.55,1-Math.abs(k)*0.16);
+      b.style.transform=`translate(${x}px,${y}px) scale(${s})`;b.style.zIndex=10-Math.abs(k);b.classList.toggle('c',k===0);b.style.visibility=Math.abs(k)>2?'hidden':'visible';b.tabIndex=k===0?0:-1});
+    const p=items[c];$('#arcPanel').innerHTML=`<span class="brand">${p.brand}</span><h1>${p.name}</h1><p class="meta" style="margin-bottom:14px">${p.line}</p><p style="margin-bottom:18px">${priceHTML(p)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#">Add to bag</a><a class="btn ghost" href="#">View details</a></div>`};
+  $('#prev').onclick=()=>{c=(c-1+bs.length)%bs.length;place()};$('#next').onclick=()=>{c=(c+1)%bs.length;place()};
+  bs.forEach((b,i)=>b.onclick=()=>{c=i;place()});place();
+}
+addEventListener('resize',()=>{if(st.dir==='A'&&st.view==='home')arc()});
+render();
+</script>
+</body>
+</html>
