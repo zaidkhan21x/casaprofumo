@@ -135,6 +135,44 @@ body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#E4E
 .pct{margin-left:8px;white-space:nowrap;display:inline-block;font-size:13px;font-weight:600;color:var(--poppy)}
 @media (hover:hover) and (pointer:fine){.offer:hover{transform:translateY(-3px)}}
 @container (max-width:760px){.offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.offer .otxt{padding:10px 12px 14px}}
+.camp{padding-block:64px;margin-top:96px}
+.camp.dark{background:var(--ink);color:#fff}.camp.soft{background:var(--card)}
+.camp-h{display:flex;justify-content:space-between;align-items:end;gap:18px 32px;flex-wrap:wrap;margin-bottom:28px}
+.camp-h h2{font-size:clamp(44px,8cqi,104px);line-height:.92}
+.camp-h p{max-width:34ch;font-size:17px}
+.dates{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px;border-bottom:2px solid currentColor;padding-bottom:3px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lane{background:var(--paper);color:var(--ink);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.lane-h{background:var(--lc);color:var(--lf,var(--ink));padding:20px 22px;display:grid;gap:4px}
+.lane-h b{font-family:var(--display);font-weight:400;font-size:clamp(46px,6cqi,78px);line-height:.9}
+.lane-h span{font-weight:600;font-size:15px}
+.lane-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px 16px 6px}
+.mini .img{aspect-ratio:4/5;background:var(--card);overflow:hidden;border-radius:var(--r)}.mini .img img{width:100%;height:100%;object-fit:cover}
+.mini .nm{font-size:14px;font-weight:500;line-height:1.3;margin-top:8px;display:block}.mini .brand{font-size:12px}
+.mini .now{color:var(--poppy);font-weight:600}.mini .was{margin-left:6px;font-size:13px}
+.lane-f{padding:6px 16px 18px;font-weight:600;font-size:15px}.lane-f a{border-bottom:2px solid currentColor}
+.fine{font-size:13px;color:var(--mute);margin-top:16px}.camp.dark .fine{color:#C9C7CF}
+@container (max-width:760px){.lanes{grid-template-columns:minmax(0,1fr)}.camp{padding-block:44px;margin-top:64px}}
+/* offer landing page */
+.lp-hero{background:var(--ink);color:#fff;padding-block:clamp(44px,8cqi,96px) 0;overflow:hidden}
+.lp-hero.light{background:var(--card);color:var(--ink)}
+.lp-hero h1{font-size:clamp(64px,15cqi,210px);line-height:.84;letter-spacing:-.02em;margin:14px 0 22px}
+.lp-hero .lede{font-size:clamp(17px,1.6cqi,21px);max-width:44ch}
+.lp-ends{display:inline-flex;gap:10px;align-items:center;font-weight:600;margin-top:18px;border:1.5px solid currentColor;padding:10px 14px;border-radius:var(--r)}
+.jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(34px,5cqi,64px)}
+.jump a{background:var(--lc);color:var(--lf,var(--ink));padding:18px 22px;display:flex;justify-content:space-between;gap:12px;font-weight:600;transition:padding-bottom 200ms var(--ease)}
+.jump a b{font-family:var(--display);font-weight:400;font-size:clamp(26px,3cqi,38px)}
+@media (hover:hover) and (pointer:fine){.jump a:hover{padding-bottom:28px}}
+.lp-cat{padding-top:72px}
+.lp-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);background:var(--lc);color:var(--lf,var(--ink));border-radius:var(--r);overflow:hidden;margin-bottom:26px}
+.lp-band .big{font-family:var(--display);font-size:clamp(88px,15cqi,200px);line-height:.8;padding:28px 28px 20px}
+.lp-band .txt{padding:28px;display:grid;gap:10px;align-content:center}
+.lp-band h2{font-size:clamp(30px,4cqi,52px)}
+.lp-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin-top:80px}
+.lp-how div{padding:22px var(--gut) 22px 0;font-size:15px}.lp-how b{display:block;font-family:var(--display);font-weight:400;font-size:24px;margin-bottom:4px}
+.lp-others{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.lp-others a{border:1.5px solid var(--ink);padding:14px 20px;border-radius:var(--r);font-weight:600}
+@container (max-width:760px){.jump{grid-template-columns:minmax(0,1fr)}.lp-band{grid-template-columns:minmax(0,1fr)}.lp-band .big{padding-bottom:0}.lp-how{grid-template-columns:minmax(0,1fr)}.lp-how div{border-bottom:1px solid var(--line)}.lp-cat{padding-top:52px}}
 .reduced{background:var(--card);padding-block:56px;margin-top:96px}
 .reduced .sec-h{border-color:var(--poppy)}
 .service{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:96px}
@@ -203,7 +241,7 @@ body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#E4E
 <div class="chrome" role="toolbar" aria-label="Concept controls">
   <span><b>Casa Profumo</b> · Stage 2 · The Counter</span>
   <div class="seg" id="view" aria-label="Page"></div>
-  <div class="seg" id="dev" aria-label="Device"></div>
+  <div class="seg" id="dev" aria-label="Device"></div><div class="seg" id="camp" aria-label="Offer page campaign"></div>
 </div>
 <div class="stage"><div id="frame" class="frame"></div><aside class="notes" id="notes"></aside></div>
 <p class="disclaimer">Design mockup only. Product names, photos and prices are sample data from ntgfragrance.com and will be replaced (prices change after publishing; final photos and the logo come later). "Casa Profumo" is set in type until the logo arrives. Skincare shows "Price coming soon" because those products have no price yet. A detail that isn't verified (scent notes, bag sizes, ingredients) is hidden in the real store and shown here only as a labelled placeholder. "Was" prices are NTG's current figures and still need your confirmation.</p>
@@ -214,15 +252,26 @@ const frag=DATA.frag,bags=DATA.bag,skin=DATA.skin;
 const SKINP={'CeraVe':18.99,'La Mer':149,'Drunk Elephant':62,'Rhode':29,'Cetaphil':16.99,'Kiehl’s Since 1851':39.99,'Clinique':34.99,'Estée Lauder':79,'Neutrogena':21.99,'Glow Recipe':29.99};
 skin.forEach(p=>{p.price=SKINP[p.brand]??p.price});
 const offers=frag.filter(p=>p.cmp).map(p=>({p,save:p.cmp-p.price,pct:Math.round((p.cmp-p.price)/p.cmp*100)})).sort((a,b)=>b.pct-a.pct);
-frag.forEach(p=>{p.line=p.conc+' · '+p.size;p.kind='frag'});bags.forEach(p=>p.kind='bag');skin.forEach(p=>{p.line='Size not provided';p.kind='skin'});
+frag.forEach(p=>{p.line=p.conc+' · '+p.size;p.kind='frag'});bags.forEach(p=>p.kind='bag');skin.forEach(p=>{p.line='';p.kind='skin'});
 const CAT={frag:{n:'Fragrance',c:'var(--saffron)'},bag:{n:'Bags',c:'var(--cobalt)'},skin:{n:'Skincare',c:'var(--mint)'}};
 const $=s=>document.querySelector(s);
+const CAT_COL={frag:['var(--saffron)','var(--ink)'],bag:['var(--cobalt)','#fff'],skin:['var(--mint)','var(--ink)']};
+const CATN={frag:'Fragrance',bag:'Bags',skin:'Skincare'};const POOL={frag,bag:bags,skin};
+const CAMPS={
+ xmas:{name:'Christmas Week',dates:'Mon Dec 21 – Sun Dec 27',ends:'Ends Sunday, Dec 27, 11:59 pm Eastern',line:'Gifts for them, and a little something for you.',tone:'dark',offers:{frag:{pct:10,t:'Gift a fragrance',pick:[0,1,2,7]},bag:{pct:10,t:'Gift a Coach bag',pick:[0,1,3,5]},skin:{pct:15,t:'Gift skincare',pick:[1,7,2,5]}}},
+ nye:{name:'New Year’s Eve',dates:'Thursday, Dec 31 only',ends:'Ends Thursday, Dec 31, 11:59 pm Eastern',line:'One day only. Pick tonight’s scent, bag or glow.',tone:'dark',offers:{frag:{pct:15,t:'Party scents',pick:[5,15,4,14]},bag:{pct:12,t:'Carry it into 2027',pick:[3,4,2,1]},skin:{pct:20,t:'Glow tonight',pick:[9,3,6,0]}}},
+ ny:{name:'2027 Kick-off',dates:'Fri Jan 1 – Thu Jan 7',ends:'Ends Thursday, Jan 7, 11:59 pm Eastern',line:'New year, new routine. Start with one good thing.',tone:'light',offers:{frag:{pct:10,t:'A new signature scent',pick:[8,9,10,13]},bag:{pct:10,t:'A new everyday bag',pick:[0,1,5,3]},skin:{pct:20,t:'A new routine',pick:[8,4,0,7]}}}};
+const sale=(p,pct)=>+(p.price*(1-pct/100)).toFixed(2);
 const money=v=>'$'+Number(v).toFixed(2);
 const I={search:'<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',bag:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',menu:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',user:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',l:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',truck:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',ret:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></svg>'};
 const zero=p=>+p.price===0;
 const priceHTML=p=>zero(p)?'<span class="price">Price coming soon</span>':`<span class="price">${money(p.price)}</span>${p.cmp?`<span class="was">${money(p.cmp)}</span>`:''}`;
 const pdm=offers.filter(o=>o.p.brand==='Parfums de Marly');const pdmMax=Math.max(...pdm.map(o=>o.save));
 const card=p=>`<a class="card" href="#"><div class="img"><img loading="lazy" src="${img(p.img[0])}" alt="${p.brand} ${p.name}">${p.cmp?`<span class="flag">Save ${money(p.cmp-p.price)}</span>`:''}</div><div class="txt"><span class="brand">${p.brand}</span><span class="nm">${p.name}</span><span class="meta">${p.line}</span><span>${priceHTML(p)}</span></div></a>`;
+const mini=(p,pct)=>`<a class="mini" href="#"><div class="img"><img loading="lazy" src="${img(p.img[0])}" alt="${p.brand} ${p.name}"></div><span class="brand" style="display:block;margin-top:8px">${p.brand}</span><span class="nm" style="margin-top:0">${p.name}</span><span><span class="now">${money(sale(p,pct))}</span><span class="was">${money(p.price)}</span></span></a>`;
+const campHome=(k)=>{const c=CAMPS[k];return `<section class="camp ${c.tone==='dark'?'dark':'soft'}" aria-labelledby="c-${k}"><div class="wrap"><div class="camp-h"><div><span class="dates">${c.dates}</span><h2 id="c-${k}">${c.name}</h2></div><div><p>${c.line}</p><p style="margin-top:12px"><a class="btn ${c.tone==='dark'?'':'ink'}" href="#" data-go="${k}">See all ${c.name} offers</a></p></div></div>
+ <div class="lanes">${['frag','bag','skin'].map(ck=>{const o=c.offers[ck];return `<div class="lane"><div class="lane-h" style="--lc:${CAT_COL[ck][0]};--lf:${CAT_COL[ck][1]}"><b>${o.pct}% off</b><span>${CATN[ck]} · ${o.t}</span></div><div class="lane-p">${o.pick.slice(0,2).map(i=>mini(POOL[ck][i],o.pct)).join('')}</div><div class="lane-f"><a href="#">Shop ${CATN[ck].toLowerCase()} offers</a></div></div>`}).join('')}</div>
+ <p class="fine">${c.ends}. Discount comes off at checkout. Delivery is 3–5 days after dispatch; we can't promise arrival by a date.</p></div></section>`};
 const header=on=>`<div class="notice">Returns within 15 days of delivery · Estimated delivery 3–5 days after dispatch</div><header class="hdr"><div class="wrap"><nav class="nav" aria-label="Main">${[['Fragrance','frag'],['Bags','bag'],['Skincare','skin']].map(([n,k])=>`<a href="#" class="${n===on?'on':''}" style="--c:${CAT[k].c}">${n}</a>`).join('')}<a href="#">Brands</a><a href="#" class="sale">Sale</a></nav><button class="menu-btn" aria-label="Menu">${I.menu}</button><a class="logo" href="#">Casa Profumo</a><div class="tools"><span class="search">${I.search}<span>Search brands, products</span></span><span class="hide-m">${I.user}</span><span class="cart" aria-label="Bag, 1 item">${I.bag}<b>1</b></span></div></div></header><nav class="catbar" aria-label="Categories"><a href="#">Fragrance</a><a href="#">Bags</a><a href="#">Skincare</a><a href="#">Brands</a><a href="#" class="sale">Sale</a></nav>`;
 const footer=()=>`<footer class="ftr"><div class="wrap"><div><a class="logo" href="#">Casa Profumo</a><p class="meta" style="margin-top:10px">1120 Bedford Avenue, Brooklyn, NY 11210<br>contact@casaprofumo.com</p></div><div><h4>Shop</h4><ul><li>Fragrance</li><li>Bags</li><li>Skincare</li><li>Brands</li></ul></div><div><h4>Help</h4><ul><li>Shipping</li><li>Returns &amp; refunds</li><li>Contact</li></ul></div><div><h4>Legal</h4><ul><li>Terms of service</li><li>Privacy policy</li><li>Your privacy choices</li></ul></div></div></footer>`;
 /* ---------- HOME ---------- */
@@ -234,7 +283,8 @@ function home(){
    <a href="#" class="c-bag"><div class="t"><div><h2>Bags</h2><div class="sub" style="margin-top:12px"><span>Shoulder bags</span><span>Wallets</span></div></div><span class="go">Shop bags</span></div><img src="${img(bags[1].img[0])}" alt=""></a>
    <a href="#" class="c-skin"><div class="t"><div><h2>Skincare</h2><div class="sub" style="margin-top:12px"><span>Moisturisers</span><span>Serums</span></div></div><span class="go">Shop skincare</span></div><img src="${img(skin[1].img[0])}" alt=""></a>
   </section>
-  <section class="wrap sec" aria-labelledby="offh"><div class="sec-h" style="border-color:var(--poppy)"><h2 id="offh">Offers this week</h2><a href="#">All ${offers.length} reductions</a></div>
+  ${campHome('xmas')}${campHome('nye')}${campHome('ny')}
+  <section class="wrap sec" aria-labelledby="offh"><div class="sec-h" style="border-color:var(--poppy)"><h2 id="offh">Already reduced</h2><a href="#">All ${offers.length} reductions</a></div>
    <div class="offers">${offers.slice(0,4).map(o=>`<a class="offer" href="#"><div class="oimg"><img src="${img(o.p.img[0])}" alt=""></div><div class="otxt"><span class="osave">Save ${money(o.save)}</span><span class="brand">${o.p.brand}</span><span class="nm">${o.p.name}</span><span>${priceHTML(o.p)}<span class="pct">${o.pct}% off</span></span></div></a>`).join('')}</div></section>
   <div class="wrap sec"><div class="sec-h"><h2>Shop by house</h2><span class="meta">${HOUSES.length} houses</span></div>
    <div class="houses" id="houses">${HOUSES.map(([h,n],i)=>`<a href="#" ${i>=SHOW?'hidden data-extra':''}><span>${h}</span><small>${n}</small></a>`).join('')}</div>
@@ -274,6 +324,15 @@ function pdp(kind){
   <div class="rel"><div class="sec-h" style="border-color:${C.c}"><h2>More ${C.n.toLowerCase()}</h2><a href="#">See all</a></div><div class="grid">${rel.map(card).join('')}</div></div></div>
   <div class="sticky-buy" ${zero(p)?'hidden':''}><span>${priceHTML(p)}</span><button class="btn">Add to bag</button></div>`+footer();
 }
+/* ---------- OFFER LANDING PAGE ---------- */
+function offerPage(){
+  const c=CAMPS[st.camp];const light=c.tone==='light';const other=Object.keys(CAMPS).filter(k=>k!==st.camp);
+  return header()+`<section class="lp-hero ${light?'light':''}"><div class="wrap"><span class="dates">${c.dates}</span><h1>${c.name}</h1><p class="lede">${c.line}</p><p class="lp-ends">${c.ends}</p></div>
+  <div class="jump" style="margin-top:clamp(34px,5cqi,64px)">${['frag','bag','skin'].map(ck=>`<a href="#" style="--lc:${CAT_COL[ck][0]};--lf:${CAT_COL[ck][1]}"><b>${CATN[ck]}</b><span>${c.offers[ck].pct}% off ↓</span></a>`).join('')}</div></section>
+  <div class="wrap">${['frag','bag','skin'].map(ck=>{const o=c.offers[ck];return `<section class="lp-cat" aria-label="${CATN[ck]} offer"><div class="lp-band" style="--lc:${CAT_COL[ck][0]};--lf:${CAT_COL[ck][1]}"><div class="big">${o.pct}%<br>off</div><div class="txt"><span class="tag" style="color:inherit"><i style="background:currentColor"></i>${CATN[ck]}</span><h2>${o.t}</h2><p>Chosen ${CATN[ck].toLowerCase()} from our shelves, with ${o.pct}% off the listed price at checkout.</p></div></div><div class="grid">${o.pick.map(i=>{const p=POOL[ck][i];return `<a class="card" href="#"><div class="img"><img loading="lazy" src="${img(p.img[0])}" alt="${p.brand} ${p.name}"><span class="flag">Save ${money(p.price-sale(p,o.pct))}</span></div><div class="txt"><span class="brand">${p.brand}</span><span class="nm">${p.name}</span><span class="meta">${p.line||''}</span><span><span class="price" style="color:var(--poppy)">${money(sale(p,o.pct))}</span><span class="was">${money(p.price)}</span></span></div></a>`}).join('')}</div></section>`}).join('')}
+  <div class="lp-how"><div><b>Taken off at checkout</b>No code to type. The price drops when you check out.</div><div><b>Genuine, 15-day returns</b>Unopened and unused items can come back within 15 days of delivery.</div><div><b>Shipping 3–5 days</b>After dispatch, by USPS, FedEx or UPS. We can't promise arrival by a date.</div></div>
+  <div class="sec-h" style="margin-top:72px"><h2>More offers</h2></div><div class="lp-others">${other.map(k=>`<a href="#" data-go="${k}">${CAMPS[k].name} · ${CAMPS[k].dates}</a>`).join('')}</div></div>`+footer();
+}
 /* ---------- BAG ---------- */
 function cart(){
   const p=frag[3];
@@ -292,17 +351,20 @@ const NOTES=`<span style="display:inline-block;background:#1F6F43;color:#fff;fon
 <h3>Why these colours</h3><ul><li><b>Red for action and sale.</b> Red is the long-standing signal for price reductions; Jomashop, which I could read, uses red for its Sale link and black and white for everything else. It's also the one colour used for the buy button, so the button is the most visible thing on every page.</li><li><b>Contrast beats hue.</b> The studies I found say a button's contrast against the page matters more than its exact colour. Poppy on paper measures 4.8:1 and white text on poppy 5.1:1, both above the accessibility minimum of 4.5.</li><li><b>One colour per category.</b> Customers can tell fragrance, bags and skincare apart at a glance, and the colour never changes meaning from page to page.</li><li><b>Not copied from competitors.</b> What I could read of FragranceNet and Jomashop is mostly black and white, with a purple accent at FragranceNet. The colour here is how Casa Profumo stands apart.</li></ul>
 <p class="meta" style="margin-top:8px">Limits: FragranceX, Sephora and Perfumania blocked my access, so I can't say what they use. The research doesn't prove one palette sells best; the real test is after launch.</p>
 <h3>Rules that keep it consistent</h3><ul><li>Poppy never appears as a large fill and never on saffron (2.9:1, too low). Buttons on a coloured block are ink.</li><li>Category colours are never used for buttons or prices.</li><li>Shadows are ink-tinted, never plain grey.</li></ul>
+<h3>Seasonal offers (proposed)</h3><ul><li><b>Three campaigns:</b> Christmas Week (Dec 21–27), New Year's Eve (Dec 31 only) and 2027 Kick-off (Jan 1–7). Each has an offer on fragrance, bags and skincare, and its own landing page (use the "Offer page" and campaign buttons at the top).</li><li><b>Percentages are my proposal, not facts.</b> 10–20% off, applied at checkout as an automatic discount. Please change them to what you can afford. The deadline is stated in words, with no countdown timer.</li><li>We say "delivery 3–5 days after dispatch" and never promise delivery by Christmas, since that isn't verified.</li></ul>
 <h3>Fixed from your feedback</h3><ul><li><b>Shop by house</b> shows the top 9 houses; a "Show all 15 houses" button reveals the rest. Counts are real, from the cleaned catalogue (70 fragrances).</li><li><b>Photos</b> are now embedded in this file, from NTG, all cropped to one frame so mixed photos look consistent. Final photos replace them later.</li></ul>`;
 /* ---------- Controls ---------- */
-const st={view:'home',dev:'desktop'};
-const segs={view:[['home','Home'],['coll','Collection'],['frag','Fragrance page'],['bag','Bag page'],['skin','Skincare page'],['cart','Bag (cart)']],dev:[['desktop','Desktop'],['mobile','Phone']]};
+const st={view:'home',dev:'desktop',camp:'xmas'};
+const segs={view:[['home','Home'],['coll','Collection'],['frag','Fragrance page'],['bag','Bag page'],['skin','Skincare page'],['offer','Offer page'],['cart','Bag (cart)']],dev:[['desktop','Desktop'],['mobile','Phone']],camp:[['xmas','Christmas Week'],['nye','New Year’s Eve'],['ny','2027 Kick-off']]};
 for(const k in segs){$('#'+k).innerHTML=segs[k].map(([v,l])=>`<button data-k="${k}" data-v="${v}">${l}</button>`).join('')}
 document.querySelector('.chrome').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.v;render()});
 function render(){
   document.querySelectorAll('.chrome button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
   const fr=$('#frame');fr.className='frame '+st.dev;const v=st.view;
-  const html=v==='home'?home():v==='coll'?collection():v==='cart'?cart():pdp(v);
+  const html=v==='offer'?offerPage():v==='home'?home():v==='coll'?collection():v==='cart'?cart():pdp(v);
   fr.innerHTML=`<div class="site">${html}</div>`;$('#notes').innerHTML=NOTES;
+  $('#camp').style.display=v==='offer'?'flex':'none';
+  fr.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();st.camp=a.dataset.go;st.view='offer';render();scrollTo(0,0)});
   if(v==='home'){arc();houses()}
   const th=document.querySelectorAll('.thumbs button');th.forEach(b=>b.onclick=()=>{const pr=(v==='bag'?bags[0]:skin[1]);$('#mainph').src=img(pr.img[+b.dataset.ph]);th.forEach(x=>x.setAttribute('aria-current',x===b))});
 }
