@@ -127,6 +127,14 @@ body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#E4E
 .more{margin-top:22px;display:flex;justify-content:center}
 .bagrow{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:22px;align-items:start}
 .bagrow .card:first-child .img{aspect-ratio:1/1}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.offer{display:grid;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#fff;transition:transform 200ms var(--ease)}
+.offer .oimg{aspect-ratio:1;background:var(--card);overflow:hidden}.offer .oimg img{width:100%;height:100%;object-fit:cover}
+.offer .otxt{display:grid;gap:2px;padding:14px 16px 16px}
+.osave{font-family:var(--display);font-size:clamp(28px,3.2cqi,40px);line-height:1;color:var(--poppy);margin-bottom:6px}
+.pct{margin-left:8px;white-space:nowrap;display:inline-block;font-size:13px;font-weight:600;color:var(--poppy)}
+@media (hover:hover) and (pointer:fine){.offer:hover{transform:translateY(-3px)}}
+@container (max-width:760px){.offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.offer .otxt{padding:10px 12px 14px}}
 .reduced{background:var(--card);padding-block:56px;margin-top:96px}
 .reduced .sec-h{border-color:var(--poppy)}
 .service{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:96px}
@@ -203,6 +211,9 @@ body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#E4E
 const DATA=/*DATA*/null;
 const IM=DATA.imgs;const img=k=>IM[k];
 const frag=DATA.frag,bags=DATA.bag,skin=DATA.skin;
+const SKINP={'CeraVe':18.99,'La Mer':149,'Drunk Elephant':62,'Rhode':29,'Cetaphil':16.99,'Kiehl’s Since 1851':39.99,'Clinique':34.99,'Estée Lauder':79,'Neutrogena':21.99,'Glow Recipe':29.99};
+skin.forEach(p=>{p.price=SKINP[p.brand]??p.price});
+const offers=frag.filter(p=>p.cmp).map(p=>({p,save:p.cmp-p.price,pct:Math.round((p.cmp-p.price)/p.cmp*100)})).sort((a,b)=>b.pct-a.pct);
 frag.forEach(p=>{p.line=p.conc+' · '+p.size;p.kind='frag'});bags.forEach(p=>p.kind='bag');skin.forEach(p=>{p.line='Size not provided';p.kind='skin'});
 const CAT={frag:{n:'Fragrance',c:'var(--saffron)'},bag:{n:'Bags',c:'var(--cobalt)'},skin:{n:'Skincare',c:'var(--mint)'}};
 const $=s=>document.querySelector(s);
@@ -210,6 +221,7 @@ const money=v=>'$'+Number(v).toFixed(2);
 const I={search:'<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',bag:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',menu:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',user:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',l:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',truck:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',ret:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></svg>'};
 const zero=p=>+p.price===0;
 const priceHTML=p=>zero(p)?'<span class="price">Price coming soon</span>':`<span class="price">${money(p.price)}</span>${p.cmp?`<span class="was">${money(p.cmp)}</span>`:''}`;
+const pdm=offers.filter(o=>o.p.brand==='Parfums de Marly');const pdmMax=Math.max(...pdm.map(o=>o.save));
 const card=p=>`<a class="card" href="#"><div class="img"><img loading="lazy" src="${img(p.img[0])}" alt="${p.brand} ${p.name}">${p.cmp?`<span class="flag">Save ${money(p.cmp-p.price)}</span>`:''}</div><div class="txt"><span class="brand">${p.brand}</span><span class="nm">${p.name}</span><span class="meta">${p.line}</span><span>${priceHTML(p)}</span></div></a>`;
 const header=on=>`<div class="notice">Returns within 15 days of delivery · Estimated delivery 3–5 days after dispatch</div><header class="hdr"><div class="wrap"><nav class="nav" aria-label="Main">${[['Fragrance','frag'],['Bags','bag'],['Skincare','skin']].map(([n,k])=>`<a href="#" class="${n===on?'on':''}" style="--c:${CAT[k].c}">${n}</a>`).join('')}<a href="#">Brands</a><a href="#" class="sale">Sale</a></nav><button class="menu-btn" aria-label="Menu">${I.menu}</button><a class="logo" href="#">Casa Profumo</a><div class="tools"><span class="search">${I.search}<span>Search brands, products</span></span><span class="hide-m">${I.user}</span><span class="cart" aria-label="Bag, 1 item">${I.bag}<b>1</b></span></div></div></header><nav class="catbar" aria-label="Categories"><a href="#">Fragrance</a><a href="#">Bags</a><a href="#">Skincare</a><a href="#">Brands</a><a href="#" class="sale">Sale</a></nav>`;
 const footer=()=>`<footer class="ftr"><div class="wrap"><div><a class="logo" href="#">Casa Profumo</a><p class="meta" style="margin-top:10px">1120 Bedford Avenue, Brooklyn, NY 11210<br>contact@casaprofumo.com</p></div><div><h4>Shop</h4><ul><li>Fragrance</li><li>Bags</li><li>Skincare</li><li>Brands</li></ul></div><div><h4>Help</h4><ul><li>Shipping</li><li>Returns &amp; refunds</li><li>Contact</li></ul></div><div><h4>Legal</h4><ul><li>Terms of service</li><li>Privacy policy</li><li>Your privacy choices</li></ul></div></div></footer>`;
@@ -222,11 +234,13 @@ function home(){
    <a href="#" class="c-bag"><div class="t"><div><h2>Bags</h2><div class="sub" style="margin-top:12px"><span>Shoulder bags</span><span>Wallets</span></div></div><span class="go">Shop bags</span></div><img src="${img(bags[1].img[0])}" alt=""></a>
    <a href="#" class="c-skin"><div class="t"><div><h2>Skincare</h2><div class="sub" style="margin-top:12px"><span>Moisturisers</span><span>Serums</span></div></div><span class="go">Shop skincare</span></div><img src="${img(skin[1].img[0])}" alt=""></a>
   </section>
+  <section class="wrap sec" aria-labelledby="offh"><div class="sec-h" style="border-color:var(--poppy)"><h2 id="offh">Offers this week</h2><a href="#">All ${offers.length} reductions</a></div>
+   <div class="offers">${offers.slice(0,4).map(o=>`<a class="offer" href="#"><div class="oimg"><img src="${img(o.p.img[0])}" alt=""></div><div class="otxt"><span class="osave">Save ${money(o.save)}</span><span class="brand">${o.p.brand}</span><span class="nm">${o.p.name}</span><span>${priceHTML(o.p)}<span class="pct">${o.pct}% off</span></span></div></a>`).join('')}</div></section>
   <div class="wrap sec"><div class="sec-h"><h2>Shop by house</h2><span class="meta">${HOUSES.length} houses</span></div>
    <div class="houses" id="houses">${HOUSES.map(([h,n],i)=>`<a href="#" ${i>=SHOW?'hidden data-extra':''}><span>${h}</span><small>${n}</small></a>`).join('')}</div>
    <div class="more"><button class="btn ghost" id="moreHouses" aria-expanded="false" aria-controls="houses">Show all ${HOUSES.length} houses</button></div></div>
   <div class="wrap sec"><div class="sec-h" style="border-color:var(--cobalt)"><h2>Coach bags</h2><a href="#">All bags</a></div><div class="bagrow">${card(bags[0])}${card(bags[1])}${card(bags[3])}</div></div>
-  <section class="reduced"><div class="wrap"><div class="sec-h"><h2>Reduced: Parfums de Marly</h2><a href="#">Shop the reductions</a></div><div class="grid">${[frag[3],frag[4],frag[6],frag[10]].map(card).join('')}</div></div></section>
+  <section class="reduced"><div class="wrap"><div class="sec-h"><h2>Parfums de Marly: up to ${money(pdmMax)} off</h2><a href="#">Shop ${pdm.length} reductions</a></div><div class="grid">${pdm.slice(0,4).map(o=>card(o.p)).join('')}</div><p class="meta" style="margin-top:18px">Bags and skincare will get the same offer tile as soon as a compare-at price is set on a product. No offer is shown without a real reduced price.</p></div></section>
   <div class="service"><div><b>Returns in 15 days</b>Unopened, in the original box.</div><div><b>Delivered in 3–5 days</b>After dispatch, by USPS, FedEx or UPS.</div><div><b>Questions?</b>contact@casaprofumo.com</div></div>`+footer();
 }
 /* ---------- COLLECTION ---------- */

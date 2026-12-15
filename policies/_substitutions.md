@@ -18,3 +18,6 @@
 | legal-notice | "contact@popshoptrends.com" | "contact@casaprofumo.com" | 1 |
 | legal-notice | "popshoptrends" | "Casa Profumo" | 1 |
 | shipping-policy | "NTG FRAGRANCE" | "Casa Profumo" | 1 |
+
+## Scope edit (15 Dec 2026, approved by owner)
+Terms of service (sections 2, 4, 7, 11) and refund policy reworded so they cover fragrances, bags and skincare, not only fragrance bottles. Wording only; no new rights or obligations were added beyond "unused bags with tags" and "opened skincare can't be returned", which mirror the existing fragrance rule.
