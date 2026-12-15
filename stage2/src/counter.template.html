@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Profumo — Stage 2 · The Counter</title>
+<meta name="description" content="Design concept for the Casa Profumo store: homepage, collection, fragrance, bag and skincare pages, desktop and phone.">
+<meta property="og:title" content="Casa Profumo — The Counter (design concept)">
+<meta property="og:description" content="Homepage, collection, product pages and bag, desktop and phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Review chrome (not part of the store) ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#E4E2DD;color:#16151A;overflow-x:clip}
+.chrome{position:sticky;top:0;z-index:50;background:#16151A;color:#F5F3EE;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 18px}
+.chrome b{font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:#34323A;padding:2px;border-radius:6px}
+.seg button{font:500 13px/1 system-ui,sans-serif;color:#E0DEE4;background:none;border:0;padding:8px 11px;border-radius:5px;cursor:pointer;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}
+.seg button[aria-pressed=true]{background:#F5F3EE;color:#111}
+.seg button:focus-visible{outline:2px solid #8FB8FF;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;padding:22px;align-items:start}
+@media (max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}}
+.frame{background:#fff;margin-inline:auto;width:100%;max-width:1280px;box-shadow:0 1px 2px rgb(22 21 26/.08),0 12px 40px rgb(22 21 26/.12);overflow:hidden}
+.frame.mobile{max-width:390px;border-radius:28px;border:10px solid #16151A}
+.notes{background:#fff;padding:20px 22px;border-radius:8px;position:sticky;top:70px;max-height:calc(100svh - 90px);overflow:auto}
+.notes h2{font-size:18px;margin-bottom:6px}.notes h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4F4D55;margin:18px 0 6px;font-weight:600}
+.notes p,.notes li{font-size:14px;color:#2B2A30}.notes ul{padding-left:18px}.notes li{margin-bottom:4px}
+.sw{display:grid;gap:8px}.sw div{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;font-size:13px;line-height:1.35}.sw i{height:36px;border-radius:4px;border:1px solid rgb(0 0 0/.14)}
+.sw small{display:block;color:#55535B;font-size:12px}
+.disclaimer{font-size:13px;color:#3F3D45;padding:0 22px 22px;max-width:1280px}
+
+/* ---------- The Counter: tokens ---------- */
+.site{--paper:#FBFAF7;--ink:#16151A;--mute:#5B5961;--line:#DEDBD4;--card:#EFECE6;
+  --poppy:#D22F1A;--saffron:#F6B93B;--cobalt:#2D4BD6;--mint:#9FD9B8;
+  --bg:var(--paper);--focus:var(--poppy);--r:2px;--gut:clamp(18px,4cqi,56px);--ease:cubic-bezier(.23,1,.32,1);
+  --display:"Gloock","Bodoni 72",Didot,Georgia,serif;--body:"Public Sans","Helvetica Neue",Arial,sans-serif;
+  container-type:inline-size;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.site *:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.site img{display:block;max-width:100%}
+.site a{color:inherit;text-decoration:none}
+.site h1,.site h2,.site h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:1.02;text-wrap:balance}
+.site p{text-wrap:pretty}
+.wrap{padding-inline:var(--gut);max-width:1280px;margin-inline:auto}
+/* buttons: poppy on paper/white; ink on colour fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;font:600 15px/1 var(--body);padding:16px 26px;border:1.5px solid var(--poppy);background:var(--poppy);color:#fff;border-radius:var(--r);cursor:pointer;transition:transform 140ms var(--ease),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn[disabled]{background:#E4E2DE;border-color:#E4E2DE;color:#55535B;cursor:not-allowed}
+.btn.block{width:100%}
+@media (hover:hover) and (pointer:fine){.btn:not([disabled]):not(.ghost):hover{background:#B52613;border-color:#B52613}.btn.ink:hover{background:#2B2A31!important;border-color:#2B2A31!important}.btn.ghost:hover{background:var(--ink);color:#fff}}
+.price{font-weight:600}.was{color:var(--mute);text-decoration:line-through;font-weight:400;margin-left:8px}.save{color:var(--poppy);font-weight:600;margin-left:8px}
+.meta{color:var(--mute);font-size:14px}
+.brand{font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.tag i{width:10px;height:10px;background:var(--c);display:inline-block}
+/* header */
+.notice{background:var(--ink);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:9px 16px}
+.hdr{border-bottom:1px solid var(--line);background:var(--paper)}
+.hdr .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;gap:16px}
+.logo{font-family:var(--display);font-size:26px;letter-spacing:-.01em;white-space:nowrap;justify-self:center}
+.nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+.nav a{padding-block:6px;border-bottom:2px solid transparent}.nav a.on{border-color:var(--c,var(--ink))}.nav a.sale{color:var(--poppy);font-weight:600}
+.tools{display:flex;gap:18px;justify-self:end;align-items:center}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px 12px;border-radius:var(--r);min-width:200px;color:var(--mute);font-size:15px}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.cart{position:relative}.cart b{position:absolute;right:-8px;top:-8px;background:var(--poppy);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:600}
+.menu-btn{display:none;background:none;border:0;color:inherit}
+.catbar{display:none;flex-wrap:wrap;gap:6px 20px;padding:10px var(--gut);border-bottom:1px solid var(--line);font-weight:500;font-size:15px}
+.catbar .sale{color:var(--poppy);font-weight:600}
+@container (max-width:760px){
+  .hdr .wrap{grid-template-columns:auto 1fr auto;height:60px}
+  .nav,.search span{display:none}.search{min-width:0;border:0;padding:0}
+  .menu-btn{display:block}.logo{font-size:22px}.catbar{display:flex}
+}
+/* cards */
+.card .img{background:var(--card);aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);position:relative}
+.card .img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 500ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.card:hover .img img{transform:scale(1.03)}}
+.card .flag{position:absolute;left:0;top:12px;background:var(--poppy);color:#fff;font-weight:600;font-size:13px;padding:5px 10px}
+.card .txt{padding-top:12px;display:grid;gap:2px}
+.card .nm{font-size:16px;font-weight:500;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container (max-width:760px){.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.card .nm{font-size:15px}}
+/* footer */
+.ftr{border-top:1px solid var(--line);margin-top:96px;padding-block:48px 28px;font-size:14px}
+.ftr .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.ftr .logo{justify-self:start;white-space:normal}
+.ftr h4{font-size:14px;margin-bottom:10px;font-weight:600}.ftr li{list-style:none;padding:3px 0;color:var(--mute)}
+@container (max-width:760px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ftr .wrap>div:first-child{grid-column:1/-1}}
+/* HOME: arc */
+.arc{position:relative;height:clamp(600px,66cqi,780px);overflow:hidden;border-bottom:1px solid var(--line)}
+.arc .word{position:absolute;inset:14% 0 auto 0;text-align:center;font-family:var(--display);font-size:clamp(100px,22cqi,300px);line-height:.8;color:var(--saffron);white-space:nowrap;pointer-events:none}
+.arc .ring{position:absolute;left:62%;top:34%;width:0;height:0}
+.arc .frame-btn{position:absolute;width:clamp(130px,16cqi,215px);aspect-ratio:3/4;translate:-50% -50%;transition:transform 480ms cubic-bezier(.77,0,.175,1),opacity 480ms ease;cursor:pointer;background:var(--card);border:0;padding:0;overflow:hidden;box-shadow:0 18px 34px rgb(22 21 26/.22);border-radius:var(--r)}
+.arc .frame-btn img{width:100%;height:100%;object-fit:cover}
+.arc .frame-btn:not(.c){filter:saturate(.85)}
+.arc .panel{position:absolute;left:var(--gut);bottom:clamp(30px,6cqi,64px);max-width:440px;background:var(--paper);padding:22px 24px 24px;border-radius:var(--r);box-shadow:0 14px 34px rgb(22 21 26/.14)}
+.arc .panel h1{font-size:clamp(34px,4.2cqi,54px);margin:6px 0 6px}
+.arc .ctrls{position:absolute;right:var(--gut);bottom:clamp(30px,6cqi,64px);display:flex;gap:8px}
+.arc .ctrls button{width:48px;height:48px;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r);cursor:pointer;display:grid;place-items:center;transition:transform 140ms var(--ease),background-color 160ms ease}
+.arc .ctrls button:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.arc .ctrls button:hover{background:var(--ink);color:#fff}}
+/* HOME: counters */
+.counters{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;min-height:560px}
+.counters a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);background:var(--bgc);color:var(--fgc);position:relative;overflow:hidden;transition:filter 200ms ease}
+.counters a:first-child{grid-row:span 2}
+.counters .t{padding:clamp(22px,3cqi,40px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.counters h2{font-size:clamp(38px,5cqi,70px);color:inherit}
+.counters .sub{display:flex;gap:8px 16px;flex-wrap:wrap;font-weight:500;font-size:15px}
+.counters .go{font-weight:600;font-size:15px;border-bottom:2px solid currentColor;align-self:flex-start;padding-bottom:2px}
+.counters img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.c-frag{--bgc:var(--saffron);--fgc:var(--ink)}.c-bag{--bgc:var(--cobalt);--fgc:#fff}.c-skin{--bgc:var(--mint);--fgc:var(--ink)}
+/* HOME: sections */
+.sec{padding-top:96px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,4cqi,46px)}
+.sec-h a{font-weight:600;font-size:15px;border-bottom:1.5px solid currentColor}
+.houses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.houses a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);font-family:var(--display);font-size:clamp(23px,2.5cqi,32px);line-height:1.5;transition:padding-left 200ms var(--ease)}
+.houses a small{font:500 14px var(--body);color:var(--mute)}
+@media (hover:hover) and (pointer:fine){.houses a:hover{padding-left:8px;color:var(--poppy)}}
+.houses a[hidden]{display:none}
+.more{margin-top:22px;display:flex;justify-content:center}
+.bagrow{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:22px;align-items:start}
+.bagrow .card:first-child .img{aspect-ratio:1/1}
+.reduced{background:var(--card);padding-block:56px;margin-top:96px}
+.reduced .sec-h{border-color:var(--poppy)}
+.service{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:96px}
+.service div{padding:22px var(--gut);border-right:1px solid var(--line);font-size:15px}.service div:last-child{border:0}
+.service b{display:block;font-family:var(--display);font-weight:400;font-size:22px;margin-bottom:2px}
+@container (max-width:760px){
+  .arc{height:600px}.arc .ring{top:27%;left:50%}.arc .panel{right:var(--gut);left:var(--gut);max-width:none;padding:18px}.arc .ctrls{top:14px;bottom:auto;right:auto;left:var(--gut)}.arc .word{font-size:96px;inset:8% 0 auto 0}
+  .counters{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0}.counters a:first-child{grid-row:auto}.counters a{grid-template-columns:minmax(0,1fr) 42%;min-height:200px}.counters img{min-height:0}
+  .houses{grid-template-columns:minmax(0,1fr)}.bagrow{grid-template-columns:repeat(2,minmax(0,1fr))}.bagrow .card:first-child{grid-column:span 2}
+  .service{grid-template-columns:1fr}.service div{border-right:0;border-bottom:1px solid var(--line)}.sec{padding-top:64px}.reduced{margin-top:64px;padding-block:40px}
+}
+@media (prefers-reduced-motion:reduce){.arc .frame-btn,.card .img img{transition:none}.houses a{transition:none}}
+/* COLLECTION */
+.cat-top{border-top:8px solid var(--c)}
+.coll-head{padding-block:44px 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.coll-head h1{font-size:clamp(44px,7.5cqi,92px)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px}
+.filters h4{font-size:14px;font-weight:600;margin:20px 0 8px}.filters h4:first-child{margin-top:0}
+.filters label{display:flex;gap:10px;align-items:center;font-size:15px;padding:4px 0;cursor:pointer}
+.filters input{accent-color:var(--poppy);width:16px;height:16px}
+.sortbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px;gap:12px;flex-wrap:wrap}
+.chips{display:none;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips span{border:1.5px solid var(--ink);padding:8px 14px;border-radius:var(--r);font-size:14px;font-weight:600}
+@container (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.filters{display:none}.chips{display:flex}}
+/* PRODUCT */
+.crumbs{font-size:14px;color:var(--mute);padding-top:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;padding-block:30px}
+.gal{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;min-width:0}
+.gal.solo{grid-template-columns:minmax(0,1fr)}.gal.solo .thumbs{display:none}.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs button{padding:0;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r);overflow:hidden;aspect-ratio:1;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.main{background:var(--card);aspect-ratio:1;border-radius:var(--r);overflow:hidden}
+.main img{width:100%;height:100%;object-fit:cover}
+.buy h1{font-size:clamp(34px,4.4cqi,54px);margin:10px 0 12px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-bottom:6px}
+.pr{font-size:26px;margin:18px 0 22px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 22px}
+.opt div{border:1.5px solid var(--ink);padding:12px 14px;border-radius:var(--r);font-size:14px}.opt b{display:block;font-size:15px}
+.assure{display:grid;gap:10px;margin-top:18px;font-size:14px}
+.assure div{display:flex;gap:10px;align-items:flex-start}
+.acc{border-top:1px solid var(--line);margin-top:28px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-weight:400}.acc details[open] summary::after{content:"–"}
+.acc p,.acc dl{padding-bottom:18px;font-size:15px;max-width:62ch}
+.acc dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 14px}.acc dt{color:var(--mute)}
+.missing{color:var(--mute);border-left:3px solid var(--c,var(--line));padding-left:12px}
+.sticky-buy{display:none;position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px var(--gut);gap:12px;align-items:center;justify-content:space-between;z-index:2}
+.rel{margin-top:72px}
+@container (max-width:760px){.pdp{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:14px}.gal{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));order:2}.sticky-buy:not([hidden]){display:flex}.rel{margin-top:48px}}
+/* BAG (cart) */
+.cartpg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-block:36px}
+.cartpg h1{font-size:clamp(40px,6cqi,72px);margin-bottom:22px}
+.line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.line img{width:96px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.qty{display:inline-flex;border:1.5px solid var(--ink);margin-top:10px;border-radius:var(--r)}
+.qty span{padding:8px 14px;font-weight:600}.qty span:nth-child(2){border-inline:1.5px solid var(--ink)}
+.sum{background:var(--card);padding:24px;border-radius:var(--r);align-self:start;display:grid;gap:12px}
+.sum .row{display:flex;justify-content:space-between}
+@container (max-width:760px){.cartpg{grid-template-columns:minmax(0,1fr);gap:24px}.line{grid-template-columns:72px minmax(0,1fr) auto}.line img{width:72px}}
+</style>
+</head>
+<body>
+<div class="chrome" role="toolbar" aria-label="Concept controls">
+  <span><b>Casa Profumo</b> · Stage 2 · The Counter</span>
+  <div class="seg" id="view" aria-label="Page"></div>
+  <div class="seg" id="dev" aria-label="Device"></div>
+</div>
+<div class="stage"><div id="frame" class="frame"></div><aside class="notes" id="notes"></aside></div>
+<p class="disclaimer">Design mockup only. Product names, photos and prices are sample data from ntgfragrance.com and will be replaced (prices change after publishing; final photos and the logo come later). "Casa Profumo" is set in type until the logo arrives. Skincare shows "Price coming soon" because those products have no price yet. A detail that isn't verified (scent notes, bag sizes, ingredients) is hidden in the real store and shown here only as a labelled placeholder. "Was" prices are NTG's current figures and still need your confirmation.</p>
+<script>
+const DATA=/*DATA*/null;
+const IM=DATA.imgs;const img=k=>IM[k];
+const frag=DATA.frag,bags=DATA.bag,skin=DATA.skin;
+frag.forEach(p=>{p.line=p.conc+' · '+p.size;p.kind='frag'});bags.forEach(p=>p.kind='bag');skin.forEach(p=>{p.line='Size not provided';p.kind='skin'});
+const CAT={frag:{n:'Fragrance',c:'var(--saffron)'},bag:{n:'Bags',c:'var(--cobalt)'},skin:{n:'Skincare',c:'var(--mint)'}};
+const $=s=>document.querySelector(s);
+const money=v=>'$'+Number(v).toFixed(2);
+const I={search:'<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',bag:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',menu:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',user:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',l:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',truck:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',ret:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></svg>'};
+const zero=p=>+p.price===0;
+const priceHTML=p=>zero(p)?'<span class="price">Price coming soon</span>':`<span class="price">${money(p.price)}</span>${p.cmp?`<span class="was">${money(p.cmp)}</span>`:''}`;
+const card=p=>`<a class="card" href="#"><div class="img"><img loading="lazy" src="${img(p.img[0])}" alt="${p.brand} ${p.name}">${p.cmp?`<span class="flag">Save ${money(p.cmp-p.price)}</span>`:''}</div><div class="txt"><span class="brand">${p.brand}</span><span class="nm">${p.name}</span><span class="meta">${p.line}</span><span>${priceHTML(p)}</span></div></a>`;
+const header=on=>`<div class="notice">Returns within 15 days of delivery · Estimated delivery 3–5 days after dispatch</div><header class="hdr"><div class="wrap"><nav class="nav" aria-label="Main">${[['Fragrance','frag'],['Bags','bag'],['Skincare','skin']].map(([n,k])=>`<a href="#" class="${n===on?'on':''}" style="--c:${CAT[k].c}">${n}</a>`).join('')}<a href="#">Brands</a><a href="#" class="sale">Sale</a></nav><button class="menu-btn" aria-label="Menu">${I.menu}</button><a class="logo" href="#">Casa Profumo</a><div class="tools"><span class="search">${I.search}<span>Search brands, products</span></span><span class="hide-m">${I.user}</span><span class="cart" aria-label="Bag, 1 item">${I.bag}<b>1</b></span></div></div></header><nav class="catbar" aria-label="Categories"><a href="#">Fragrance</a><a href="#">Bags</a><a href="#">Skincare</a><a href="#">Brands</a><a href="#" class="sale">Sale</a></nav>`;
+const footer=()=>`<footer class="ftr"><div class="wrap"><div><a class="logo" href="#">Casa Profumo</a><p class="meta" style="margin-top:10px">1120 Bedford Avenue, Brooklyn, NY 11210<br>contact@casaprofumo.com</p></div><div><h4>Shop</h4><ul><li>Fragrance</li><li>Bags</li><li>Skincare</li><li>Brands</li></ul></div><div><h4>Help</h4><ul><li>Shipping</li><li>Returns &amp; refunds</li><li>Contact</li></ul></div><div><h4>Legal</h4><ul><li>Terms of service</li><li>Privacy policy</li><li>Your privacy choices</li></ul></div></div></footer>`;
+/* ---------- HOME ---------- */
+function home(){
+  const HOUSES=DATA.houses,SHOW=9;
+  return header()+`<section class="arc" aria-label="Featured fragrances"><div class="word" aria-hidden="true">Profumo</div><div class="ring" id="ring"></div><div class="panel" id="arcPanel"></div><div class="ctrls"><button id="prev" aria-label="Previous fragrance">${I.l}</button><button id="next" aria-label="Next fragrance">${I.r}</button></div></section>
+  <section class="counters" aria-label="Departments">
+   <a href="#" class="c-frag"><div class="t"><div><h2>Fragrance</h2><div class="sub" style="margin-top:12px"><span>Women</span><span>Men</span><span>Unisex</span><span>By house</span></div></div><span class="go">Shop fragrance</span></div><img src="${img(frag[3].img[0])}" alt=""></a>
+   <a href="#" class="c-bag"><div class="t"><div><h2>Bags</h2><div class="sub" style="margin-top:12px"><span>Shoulder bags</span><span>Wallets</span></div></div><span class="go">Shop bags</span></div><img src="${img(bags[1].img[0])}" alt=""></a>
+   <a href="#" class="c-skin"><div class="t"><div><h2>Skincare</h2><div class="sub" style="margin-top:12px"><span>Moisturisers</span><span>Serums</span></div></div><span class="go">Shop skincare</span></div><img src="${img(skin[1].img[0])}" alt=""></a>
+  </section>
+  <div class="wrap sec"><div class="sec-h"><h2>Shop by house</h2><span class="meta">${HOUSES.length} houses</span></div>
+   <div class="houses" id="houses">${HOUSES.map(([h,n],i)=>`<a href="#" ${i>=SHOW?'hidden data-extra':''}><span>${h}</span><small>${n}</small></a>`).join('')}</div>
+   <div class="more"><button class="btn ghost" id="moreHouses" aria-expanded="false" aria-controls="houses">Show all ${HOUSES.length} houses</button></div></div>
+  <div class="wrap sec"><div class="sec-h" style="border-color:var(--cobalt)"><h2>Coach bags</h2><a href="#">All bags</a></div><div class="bagrow">${card(bags[0])}${card(bags[1])}${card(bags[3])}</div></div>
+  <section class="reduced"><div class="wrap"><div class="sec-h"><h2>Reduced: Parfums de Marly</h2><a href="#">Shop the reductions</a></div><div class="grid">${[frag[3],frag[4],frag[6],frag[10]].map(card).join('')}</div></div></section>
+  <div class="service"><div><b>Returns in 15 days</b>Unopened, in the original box.</div><div><b>Delivered in 3–5 days</b>After dispatch, by USPS, FedEx or UPS.</div><div><b>Questions?</b>contact@casaprofumo.com</div></div>`+footer();
+}
+/* ---------- COLLECTION ---------- */
+function collection(){
+  const f=(t,o)=>`<h4>${t}</h4>${o.map(x=>`<label><input type="checkbox"> ${x}</label>`).join('')}`;
+  return header('Fragrance')+`<div class="cat-top" style="--c:var(--saffron)"><div class="wrap"><div class="coll-head"><h1>Fragrance</h1><p class="meta">Designer eau de parfum and eau de toilette for women and men.</p></div>
+  <div class="layout"><aside class="filters" aria-label="Filters">${f('Brand',['Chanel','Creed','Dior','Gucci','Parfums de Marly','Tom Ford','Show all'])}${f('For',['Women','Men','Unisex'])}${f('Concentration',['Eau de Parfum','Eau de Toilette','Parfum'])}${f('Size',['75 ml','90–100 ml','120–125 ml'])}${f('Availability',['In stock'])}</aside>
+  <div><div class="chips"><span>Filter</span><span>Brand</span><span>For</span><span>Sort</span></div><div class="sortbar"><span class="meta">Showing ${frag.length} of 70 in this mockup</span><span>Sort: Featured ▾</span></div><div class="grid three">${frag.map(card).join('')}</div></div></div></div></div>`+footer();
+}
+/* ---------- PRODUCT PAGES ---------- */
+function pdp(kind){
+  const p=kind==='frag'?frag[3]:kind==='bag'?bags[0]:skin[1];const C=CAT[kind];
+  const thumbs=p.img.length>1?p.img.map((k,i)=>`<button aria-label="Photo ${i+1}" aria-current="${i===0}" data-ph="${i}"><img src="${img(k)}" alt=""></button>`).join(''):'';
+  const assure=`<div class="assure"><div>${I.truck}<span>Estimated delivery 3–5 days after dispatch. USPS, FedEx or UPS.</span></div><div>${I.ret}<span>Returns within 15 days of delivery, unopened and in the original box.</span></div></div>`;
+  let facts='',opts='',acc='';
+  if(kind==='frag'){
+    facts=`<div class="facts"><b>${p.conc}</b><span>${p.size}</span><span>For ${p.g.toLowerCase()}</span></div>`;
+    opts=`<div class="meta">Size</div><div class="opt"><div><b>${p.size.split(' / ')[0]}</b>${money(p.price)}</div></div>`;
+    acc=`<details open><summary>About this fragrance</summary><p>${p.desc}</p></details><details><summary>Scent notes</summary><p class="missing">Shown only when the notes are verified. This listing doesn't include them, so the section is hidden in the store.</p></details><details><summary>Shipping &amp; returns</summary><p>Quoted from the approved shipping and refund policies.</p></details>`;
+  }else if(kind==='bag'){
+    facts=`<div class="facts"><span>${p.line}</span></div>`;
+    acc=`<details open><summary>Description</summary><p>${p.desc}</p></details><details open><summary>Specifications</summary><dl><dt>Style code</dt><dd>CBJ76</dd><dt>Colour</dt><dd>Snoopy print</dd><dt>Dimensions</dt><dd class="missing">Not verified, so this row is hidden in the store</dd><dt>Material</dt><dd class="missing">Not verified, so this row is hidden in the store</dd></dl></details><details><summary>Shipping &amp; returns</summary><p>Quoted from the approved shipping and refund policies.</p></details>`;
+  }else{
+    facts=`<div class="facts"><span class="meta">Size not provided</span></div>`;
+    const miss=t=>`<details><summary>${t}</summary><p class="missing">Not provided yet, so hidden in the store until verified.</p></details>`;
+    acc=`<details open><summary>Description</summary><p>${p.desc||p.brand+' '+p.name+'.'}</p></details>${miss('Ingredients')}${miss('How to use')}${miss('Warnings')}`;
+  }
+  const rel=(kind==='frag'?[frag[4],frag[6],frag[10],frag[11]]:kind==='bag'?[bags[1],bags[2],bags[3],bags[5]]:[skin[0],skin[2],skin[3],skin[4]]);
+  return header(C.n)+`<div class="wrap"><p class="crumbs"><span class="tag" style="--c:${C.c}"><i></i>${C.n}</span> / ${p.brand} / ${p.name}</p><div class="pdp"><div class="gal${thumbs?'':' solo'}"><div class="thumbs">${thumbs}</div><div class="main"><img id="mainph" src="${img(p.img[0])}" alt="${p.brand} ${p.name}"></div></div>
+  <div class="buy"><span class="brand">${p.brand}</span><h1>${p.name}</h1>${facts}${opts}<div class="pr">${priceHTML(p)}${p.cmp?`<span class="save">Save ${money(p.cmp-p.price)}</span>`:''}</div><button class="btn block" ${zero(p)?'disabled':''}>${zero(p)?'Not yet available':'Add to bag · '+money(p.price)}</button>${assure}<div class="acc">${acc}</div></div></div>
+  <div class="rel"><div class="sec-h" style="border-color:${C.c}"><h2>More ${C.n.toLowerCase()}</h2><a href="#">See all</a></div><div class="grid">${rel.map(card).join('')}</div></div></div>
+  <div class="sticky-buy" ${zero(p)?'hidden':''}><span>${priceHTML(p)}</span><button class="btn">Add to bag</button></div>`+footer();
+}
+/* ---------- BAG ---------- */
+function cart(){
+  const p=frag[3];
+  return header()+`<div class="wrap"><div class="cartpg"><div><h1>Your bag</h1><div class="line"><img src="${img(p.img[0])}" alt=""><div><span class="brand">${p.brand}</span><div style="font-weight:500">${p.name}</div><div class="meta">${p.line}</div><div class="qty" aria-label="Quantity"><span>−</span><span>1</span><span>+</span></div></div><div class="price">${money(p.price)}</div></div><div class="line"></div></div>
+  <div class="sum"><h3 style="font-size:24px">Order summary</h3><div class="row"><span>Subtotal</span><span class="price">${money(p.price)}</span></div><p class="meta">Shipping and sales tax are calculated at checkout, before you pay.</p><button class="btn block">Checkout</button><div class="assure"><div>${I.ret}<span>Returns within 15 days of delivery.</span></div></div></div></div></div>`+footer();
+}
+/* ---------- Notes ---------- */
+const NOTES=`<span style="display:inline-block;background:#1F6F43;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;margin-bottom:8px">Chosen direction</span><h2>The Counter, with colour</h2><p>A bright, well-run counter. Paper and ink carry the shop; four colours add energy, each with one job.</p>
+<h3>Palette and its one job each</h3><div class="sw">
+<div><i style="background:#16151A"></i><span>Ink #16151A<small>Text, header strip, ink buttons on colour</small></span></div>
+<div><i style="background:#FBFAF7"></i><span>Paper #FBFAF7<small>Page ground. Product frames sit on #EFECE6</small></span></div>
+<div><i style="background:#D22F1A"></i><span>Poppy #D22F1A<small>Add to bag, Sale, reductions. Nothing else</small></span></div>
+<div><i style="background:#F6B93B"></i><span>Saffron #F6B93B<small>Fragrance: its tile, the big hero word, its page top rule</small></span></div>
+<div><i style="background:#2D4BD6"></i><span>Cobalt #2D4BD6<small>Bags: same three places</small></span></div>
+<div><i style="background:#9FD9B8"></i><span>Mint #9FD9B8<small>Skincare: same three places</small></span></div></div>
+<h3>Why these colours</h3><ul><li><b>Red for action and sale.</b> Red is the long-standing signal for price reductions; Jomashop, which I could read, uses red for its Sale link and black and white for everything else. It's also the one colour used for the buy button, so the button is the most visible thing on every page.</li><li><b>Contrast beats hue.</b> The studies I found say a button's contrast against the page matters more than its exact colour. Poppy on paper measures 4.8:1 and white text on poppy 5.1:1, both above the accessibility minimum of 4.5.</li><li><b>One colour per category.</b> Customers can tell fragrance, bags and skincare apart at a glance, and the colour never changes meaning from page to page.</li><li><b>Not copied from competitors.</b> What I could read of FragranceNet and Jomashop is mostly black and white, with a purple accent at FragranceNet. The colour here is how Casa Profumo stands apart.</li></ul>
+<p class="meta" style="margin-top:8px">Limits: FragranceX, Sephora and Perfumania blocked my access, so I can't say what they use. The research doesn't prove one palette sells best; the real test is after launch.</p>
+<h3>Rules that keep it consistent</h3><ul><li>Poppy never appears as a large fill and never on saffron (2.9:1, too low). Buttons on a coloured block are ink.</li><li>Category colours are never used for buttons or prices.</li><li>Shadows are ink-tinted, never plain grey.</li></ul>
+<h3>Fixed from your feedback</h3><ul><li><b>Shop by house</b> shows the top 9 houses; a "Show all 15 houses" button reveals the rest. Counts are real, from the cleaned catalogue (70 fragrances).</li><li><b>Photos</b> are now embedded in this file, from NTG, all cropped to one frame so mixed photos look consistent. Final photos replace them later.</li></ul>`;
+/* ---------- Controls ---------- */
+const st={view:'home',dev:'desktop'};
+const segs={view:[['home','Home'],['coll','Collection'],['frag','Fragrance page'],['bag','Bag page'],['skin','Skincare page'],['cart','Bag (cart)']],dev:[['desktop','Desktop'],['mobile','Phone']]};
+for(const k in segs){$('#'+k).innerHTML=segs[k].map(([v,l])=>`<button data-k="${k}" data-v="${v}">${l}</button>`).join('')}
+document.querySelector('.chrome').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.v;render()});
+function render(){
+  document.querySelectorAll('.chrome button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+  const fr=$('#frame');fr.className='frame '+st.dev;const v=st.view;
+  const html=v==='home'?home():v==='coll'?collection():v==='cart'?cart():pdp(v);
+  fr.innerHTML=`<div class="site">${html}</div>`;$('#notes').innerHTML=NOTES;
+  if(v==='home'){arc();houses()}
+  const th=document.querySelectorAll('.thumbs button');th.forEach(b=>b.onclick=()=>{const pr=(v==='bag'?bags[0]:skin[1]);$('#mainph').src=img(pr.img[+b.dataset.ph]);th.forEach(x=>x.setAttribute('aria-current',x===b))});
+}
+function houses(){const b=$('#moreHouses');b.onclick=()=>{const open=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('#houses [data-extra]').forEach(a=>a.hidden=open);b.setAttribute('aria-expanded',!open);b.textContent=open?`Show all ${DATA.houses.length} houses`:'Show fewer'}}
+function arc(){
+  const items=[frag[0],frag[1],frag[2],frag[3],frag[4],frag[5],frag[6]];const ring=$('#ring');
+  ring.innerHTML=items.map((p,i)=>`<button class="frame-btn" aria-label="${p.brand} ${p.name}"><img src="${img(p.img[0])}" alt=""></button>`).join('');
+  const bs=[...ring.children];let c=3;
+  const place=()=>{const w=ring.closest('.site').clientWidth;const R=Math.min(w*0.3,420),n=bs.length;
+    bs.forEach((b,i)=>{let k=((i-c)%n+n)%n;if(k>n/2)k-=n;const a=k*0.44;const x=Math.sin(a)*R,y=(1-Math.cos(a))*R*.5;const s=k===0?1.3:Math.max(.62,1-Math.abs(k)*.13);
+      b.style.transform=`translate(${x}px,${y}px) rotate(${k*3.5}deg) scale(${s})`;b.style.zIndex=10-Math.abs(k);b.style.visibility=Math.abs(k)>2?'hidden':'visible';b.tabIndex=k===0?-1:0;b.classList.toggle('c',k===0)});
+    const p=items[c];$('#arcPanel').innerHTML=`<span class="tag" style="--c:var(--saffron)"><i></i>${p.brand}</span><h1>${p.name}</h1><p class="meta" style="margin-bottom:12px">${p.line}</p><p style="margin-bottom:16px">${priceHTML(p)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#">Add to bag</a><a class="btn ghost" href="#">View details</a></div>`};
+  $('#prev').onclick=()=>{c=(c-1+bs.length)%bs.length;place()};$('#next').onclick=()=>{c=(c+1)%bs.length;place()};bs.forEach((b,i)=>b.onclick=()=>{c=i;place()});place();
+}
+addEventListener('resize',()=>{if(st.view==='home')arc()});
+render();
+</script>
+</body>
+</html>
